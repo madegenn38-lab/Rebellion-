@@ -1,16 +1,22 @@
 import Lenis from "lenis";
 import { playIntro } from "./intro.js";
+import { initRing } from "./ring.js";
 
 const html = document.documentElement;
 const reduceMotion = html.classList.contains("intro-reduced");
+const introPlays = html.classList.contains("intro-play");
 
 // Smooth scroll, except for people who asked for reduced motion.
 const lenis = reduceMotion ? null : new Lenis({ autoRaf: true });
 
-if (html.classList.contains("intro-play")) {
+// The ring waits for the intro (it starts turning at 2.60); otherwise it turns
+// straight away. Under reduced motion it never turns (handled in ring.js).
+const ring = initRing(document.querySelector(".ring-stage"), { autoplay: !introPlays });
+
+if (introPlays) {
   // Lenis stays stopped until the intro hands over.
   lenis?.stop();
-  playIntro({ onComplete: () => lenis?.start() });
+  playIntro({ ring, onComplete: () => lenis?.start() });
 } else {
   // Skipped (seen this session) or reduced motion: the CSS fade already ran.
   document.querySelector(".intro")?.remove();

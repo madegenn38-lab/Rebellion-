@@ -6,6 +6,7 @@
   --ink: #111111;
   --paper: #f2f0eb;
   --riot: #ff3b1f;
+  --paper-rgb: 242, 240, 235;
 
   --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
   --font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
@@ -38,8 +39,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img,
-video {
+img {
   display: block;
   max-width: 100%;
 }
@@ -51,13 +51,6 @@ a {
 :focus-visible {
   outline: 2px solid var(--riot);
   outline-offset: 3px;
-}
-
-/* Small uppercase labels and stats */
-.mono {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 /* Lenis recommended base rules */
@@ -75,57 +68,47 @@ html.lenis body {
 }
 
 /* =====================================================================
-   Hero
+   Hero: 12-column grid, 40px side padding
    ===================================================================== */
 
 .hero {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  column-gap: 20px;
   height: 100vh;
   height: 100svh;
-  min-height: 560px;
+  min-height: 640px;
+  padding: 0 var(--pad) 36px;
   overflow: hidden;
   background: var(--ink);
   color: var(--paper);
 }
 
-.hero-media {
+/* Very faint film grain (SVG noise, 6%) */
+.hero::before {
+  content: "";
   position: absolute;
   inset: 0;
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-.hero-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* 40% ink, strongest at bottom-left, so the headline stays readable */
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top right,
-    rgba(17, 17, 17, 0.4) 0%,
-    rgba(17, 17, 17, 0.2) 40%,
-    rgba(17, 17, 17, 0) 70%
-  );
+  z-index: 0;
   pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
-/* --- Nav --- */
+/* --- 1. Nav --- */
 
 .nav {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  top: 0;
-  left: 0;
-  right: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px var(--pad);
+  padding: 24px 0;
 }
 
 .nav-logo {
@@ -137,72 +120,91 @@ html.lenis body {
   width: auto;
 }
 
-.menu-btn {
-  display: inline-flex;
+.nav-right {
+  display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--paper);
+  gap: 18px;
+}
+
+.nav-hire {
+  position: relative;
+  padding: 4px 0;
   font-family: var(--font-mono);
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  cursor: pointer;
+  text-decoration: none;
+  color: var(--paper);
 }
 
-.burger {
-  position: relative;
+/* Red underline grows left → right on hover */
+.nav-hire::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--riot);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-hire:hover::after,
+.nav-hire:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.menu-btn {
   width: 48px;
   height: 48px;
   display: grid;
-  place-content: center;
-  gap: 6px;
-  border: 1.5px solid var(--paper);
-  border-radius: 50%;
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+  place-items: center;
+  margin-right: -12px; /* optical: lines align with the padding edge */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
 }
 
-.burger i {
+.menu-lines {
+  display: grid;
+  gap: 7px;
+}
+
+.menu-lines i {
   display: block;
-  width: 16px;
+  width: 22px;
   height: 1.5px;
-  background: var(--paper);
-  transition:
-    background-color 0.25s ease,
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  background: currentColor;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.menu-btn:hover .burger {
-  background: var(--paper);
+.menu-btn:hover .menu-lines i:first-child {
+  transform: translateX(-4px);
 }
 
-.menu-btn:hover .burger i {
-  background: var(--ink);
+.menu-btn:hover .menu-lines i:last-child {
+  transform: translateX(4px);
 }
 
-.menu-btn:hover .burger i:first-child {
-  transform: translateY(-1px);
-}
+/* --- 2. Headline + subline (columns 1–7) --- */
 
-.menu-btn:hover .burger i:last-child {
-  transform: translateY(1px);
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / 8;
+  grid-row: 2;
+  align-self: center;
 }
-
-/* --- Headline --- */
 
 .hero-title {
-  position: absolute;
-  z-index: 2;
-  left: var(--pad);
-  bottom: var(--pad);
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(56px, 9vw, 150px);
+  font-size: clamp(72px, 12vw, 200px);
   line-height: 0.88;
   text-transform: uppercase;
   letter-spacing: 0;
@@ -212,139 +214,192 @@ html.lenis body {
   display: block;
 }
 
+.hero-line--indent {
+  padding-left: 1.4em;
+}
+
 .hero-line--red {
   color: var(--riot);
 }
 
-/* --- Stat --- */
-
-.hero-stat {
-  position: absolute;
-  z-index: 2;
-  left: 56%;
-  top: 50%;
-  translate: 0 -50%;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.5;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.hero-sub {
+  max-width: 420px;
+  margin: 28px 0 0;
+  font-family: var(--font-logo);
+  font-size: 18px;
+  line-height: 1.4;
+  color: rgba(var(--paper-rgb), 0.85);
 }
 
-.hero-stat p {
-  margin: 0;
-}
+/* --- 3. The ring (columns 7–12, may bleed off the right edge) --- */
 
-.hero-stat-label {
-  opacity: 0.7;
-}
-
-.hero-stat-num {
-  font-variant-numeric: tabular-nums;
-}
-
-/* --- Link cards --- */
-
-.hero-cards {
-  position: absolute;
-  z-index: 2;
-  right: var(--pad);
-  bottom: var(--pad);
-  display: flex;
-  gap: 12px;
-}
-
-.hero-card {
+.ring-wrap {
   position: relative;
-  display: block;
-  width: 216px;
-  height: 144px;
-  overflow: hidden;
-  border-radius: 4px;
-  text-decoration: none;
-  background: #222;
+  z-index: 1;
+  grid-column: 7 / -1;
+  grid-row: 2 / 4;
+  align-self: center;
+  justify-self: center;
+  margin-right: calc(var(--pad) * -1);
 }
 
-.hero-card img {
+.ring-stage {
+  /* Tilt lives here so ring.js reads the same values for its depth maths. */
+  --tilt-x: 68deg;
+  --tilt-z: -18deg;
+  --spin: 0deg;
+  --stage: min(620px, 44vw, 72svh);
+  --radius: calc(var(--stage) * 0.48);
+  --tile: clamp(90px, calc(var(--stage) * 0.24), 160px);
+  --step: 30deg; /* 360 / 12 tiles */
+
+  position: relative;
+  width: var(--stage);
+  height: var(--stage);
+  perspective: 1400px;
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateZ(var(--tilt-z));
+}
+
+.ring-spin {
+  transform-style: preserve-3d;
+  transform: rotateY(var(--spin));
+}
+
+.ring-tile {
+  position: absolute;
+  left: calc(var(--tile) / -2);
+  top: calc(var(--tile) / -2);
+  width: var(--tile);
+  height: var(--tile);
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--radius));
+}
+
+/* Counter-rotation: undo the spin, the tile's angle and the tilt,
+   so each picture stays upright and faces the viewer as it travels. */
+.ring-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(var(--paper-rgb), 0.2);
+  transform: rotateY(calc(-1 * (var(--i) * var(--step) + var(--spin))))
+    rotateZ(calc(-1 * var(--tilt-z))) rotateX(calc(-1 * var(--tilt-x)));
+  will-change: opacity, filter;
 }
 
-.hero-card-label {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+/* --- 4. Who / What / For (bottom-right) --- */
+
+.hero-facts {
+  position: relative;
+  z-index: 3;
+  grid-column: 9 / -1;
+  grid-row: 3;
+  justify-self: end;
+  align-self: end;
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(var(--paper-rgb), 0.25);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.fact {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px;
-  background: var(--paper);
-  color: var(--ink);
+}
+
+.fact dt {
+  flex: none;
+  width: 56px;
+  color: var(--riot);
+  text-transform: uppercase;
+}
+
+.fact dd {
+  margin: 0;
+}
+
+/* --- 5. Scroll cue (bottom-left) --- */
+
+.hero-scroll {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / 5;
+  grid-row: 3;
+  align-self: end;
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  color: rgba(var(--paper-rgb), 0.6);
 }
 
-.hero-card:hover img {
-  transform: scale(1.06);
-}
+/* =====================================================================
+   Under 900px: stack it
+   ===================================================================== */
 
-.hero-card:hover .hero-card-label {
-  background: var(--riot);
-  color: var(--paper);
-}
-
-/* --- Phones: stack the bottom content --- */
-
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .hero {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 24px;
-    padding: 96px var(--pad) var(--pad);
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 28px;
   }
 
-  .hero-title,
-  .hero-stat,
-  .hero-cards {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-    translate: none;
-  }
-
-  .hero-stat {
-    order: 1;
+  .hero-copy {
+    margin-top: 32px;
   }
 
   .hero-title {
-    order: 2;
+    font-size: clamp(56px, 14vw, 96px);
   }
 
-  .hero-cards {
-    order: 3;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  .ring-wrap {
+    align-self: center;
+    margin: 24px 0;
   }
 
-  .hero-card {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 216 / 144;
+  .ring-stage {
+    --stage: min(80vw, 620px);
+    /* Reserve the loop's full height (plus perspective growth) so the
+       front tiles don't ride up over the subline. */
+    height: calc(var(--radius) * 2 + var(--tile) * 1.5);
   }
 
-  .menu-label {
+  .hero-facts {
+    align-self: stretch;
+    max-width: none;
+  }
+
+  .hero-scroll {
+    align-self: flex-start;
+    margin-top: 24px;
+  }
+}
+
+/* Under 480px: 8 tiles, radius about 160px */
+@media (max-width: 479px) {
+  .ring-stage {
+    --radius: 160px;
+    --step: 45deg; /* 360 / 8 tiles */
+    --tile: 90px;
+  }
+
+  .ring-tile:nth-child(n + 9) {
     display: none;
   }
 }

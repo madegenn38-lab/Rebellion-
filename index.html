@@ -55,53 +55,57 @@
     <main id="main">
       <!-- Layer 1: the real hero -->
       <section class="hero" aria-label="Introduction">
-        <div class="hero-media">
-          <video
-            class="hero-video"
-            src="./assets/hero.mp4"
-            poster="./assets/hero.jpg"
-            muted
-            playsinline
-            loop
-            autoplay
-            preload="auto"
-            aria-hidden="true"
-          ></video>
-        </div>
-        <div class="hero-shade" aria-hidden="true"></div>
-
         <header class="nav">
-          <a class="nav-logo" href="./" aria-label="Rebellious home">
+          <a class="nav-logo" href="/" aria-label="Rebellious home">
             <img src="./assets/logo/rebellious-wordmark-paper.svg" alt="Rebellious" height="24" />
           </a>
-          <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">
-            <span class="menu-label">Menu</span>
-            <span class="burger" aria-hidden="true"><i></i><i></i></span>
-          </button>
+          <div class="nav-right">
+            <a class="nav-hire" href="/contact">Hire us</a>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">
+              <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+            </button>
+          </div>
         </header>
 
-        <h1 class="hero-title">
-          <span class="hero-line">We break</span>
-          <span class="hero-line hero-line--red">the brief.</span>
-        </h1>
-
-        <div class="hero-stat">
-          <p class="hero-stat-label">Launches shipped</p>
-          <p class="hero-stat-value">
-            + [<span class="hero-stat-num" data-count="10">10</span>] and counting
-          </p>
+        <div class="hero-copy">
+          <!-- One sentence for screen readers: "Rebel against norms." -->
+          <h1 class="hero-title">
+            <span class="hero-line">Rebel</span>
+            <span class="hero-line hero-line--indent">against</span>
+            <span class="hero-line hero-line--red">norms.</span>
+          </h1>
+          <p class="hero-sub">A creative agency that gives clarity to drowning brands.</p>
         </div>
 
-        <nav class="hero-cards" aria-label="Explore">
-          <a class="hero-card" href="#work">
-            <img src="./assets/cards/work.jpg" alt="" width="216" height="144" />
-            <span class="hero-card-label">Our work <span aria-hidden="true">▸</span></span>
-          </a>
-          <a class="hero-card" href="#services">
-            <img src="./assets/cards/services.jpg" alt="" width="216" height="144" />
-            <span class="hero-card-label">Services <span aria-hidden="true">▸</span></span>
-          </a>
-        </nav>
+        <!-- Decorative: slanted ring of project tiles (placeholders) -->
+        <div class="ring-wrap" aria-hidden="true">
+          <div class="ring-stage">
+            <div class="ring">
+              <div class="ring-spin">
+                <div class="ring-tile" style="--i: 0"><img src="./assets/work/tile-01.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 1"><img src="./assets/work/tile-02.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 2"><img src="./assets/work/tile-03.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 3"><img src="./assets/work/tile-04.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 4"><img src="./assets/work/tile-05.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 5"><img src="./assets/work/tile-06.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 6"><img src="./assets/work/tile-01.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 7"><img src="./assets/work/tile-02.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 8"><img src="./assets/work/tile-03.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 9"><img src="./assets/work/tile-04.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 10"><img src="./assets/work/tile-05.jpg" alt="" width="160" height="160" /></div>
+                <div class="ring-tile" style="--i: 11"><img src="./assets/work/tile-06.jpg" alt="" width="160" height="160" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <dl class="hero-facts">
+          <div class="fact"><dt>Who</dt><dd>A small, loud creative studio.</dd></div>
+          <div class="fact"><dt>What</dt><dd>Brand, launch campaigns and process design.</dd></div>
+          <div class="fact"><dt>For</dt><dd>Funded startups that can't afford to blend in.</dd></div>
+        </dl>
+
+        <p class="hero-scroll">Scroll ↓</p>
       </section>
     </main>
 

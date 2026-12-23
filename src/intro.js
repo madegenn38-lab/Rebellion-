@@ -8,7 +8,7 @@ import { SplitText } from "gsap/SplitText";
 gsap.registerPlugin(SplitText);
 
 const SESSION_KEY = "rb_intro_seen";
-const MAX_VIDEO_WAIT = 2.5; // seconds after page start
+const MAX_WAIT = 2.5; // seconds after page start
 const START_AT = 0.4; // the icon tile is already shown by CSS on first paint
 
 const $ = (sel) => document.querySelector(sel);
@@ -24,12 +24,10 @@ function wait(seconds) {
   return new Promise((resolve) => setTimeout(resolve, Math.max(0, seconds) * 1000));
 }
 
-function videoReady(video) {
-  return new Promise((resolve) => {
-    if (!video || video.readyState >= 4) return resolve();
-    video.addEventListener("canplaythrough", resolve, { once: true });
-    video.addEventListener("error", resolve, { once: true });
-  });
+function imagesReady(images) {
+  return Promise.all(
+    images.map((img) => (img.complete ? Promise.resolve() : img.decode().catch(() => {}))),
+  );
 }
 
 /** Centred mid-size window: 58vw × 58vh, or 86vw × 44vh under 768px. */
@@ -40,7 +38,11 @@ function midRect(vw, vh) {
   return { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
 }
 
-export function playIntro({ onComplete } = {}) {
+/**
+ * @param {{ ring?: { play: () => void }, onComplete?: () => void }} options
+ *   ring: the ring from initRing(…, { autoplay: false }); it starts turning at 2.60.
+ */
+export function playIntro({ ring, onComplete } = {}) {
   window.__rbIntroStarted = true;
 
   const html = document.documentElement;
@@ -52,12 +54,13 @@ export function playIntro({ onComplete } = {}) {
   const word = $(".intro-word");
   const wordText = $(".intro-word-text");
   const hero = $(".hero");
-  const media = $(".hero-media");
-  const video = $(".hero-video");
-  const navItems = [$(".nav-logo"), $(".menu-label"), $(".burger")];
-  const stat = $(".hero-stat");
-  const statNum = $(".hero-stat-num");
-  const cards = gsap.utils.toArray(".hero-card");
+  const navItems = [$(".nav-logo"), $(".nav-hire"), $(".menu-btn")];
+  const sub = $(".hero-sub");
+  const ringWrap = $(".ring-wrap");
+  const facts = gsap.utils.toArray(".hero-facts .fact");
+  const factsRule = $(".hero-facts");
+  const scrollCue = $(".hero-scroll");
+  const tileImages = gsap.utils.toArray(".ring-tile img");
 
   main.setAttribute("aria-busy", "true");
 
@@ -106,7 +109,7 @@ export function playIntro({ onComplete } = {}) {
   window.addEventListener("pointerdown", fastForward);
   window.addEventListener("keydown", fastForward);
 
-  // ---- 3.80: hand the page over ----
+  // ---- 4.00: hand the page over ----
   function finish() {
     if (finished) return;
     finished = true;
@@ -134,8 +137,6 @@ export function playIntro({ onComplete } = {}) {
     // measured after splitting so the masks are included.
     const naturalWidth = wordText.offsetWidth + 4;
     const lines = SplitText.create(".hero-line", { type: "lines", mask: "lines" }).lines;
-    const counter = { value: 0 };
-    const target = Number(statNum.dataset.count) || 0;
 
     tl = gsap.timeline({ paused: true });
 
@@ -184,60 +185,74 @@ export function playIntro({ onComplete } = {}) {
     tl.to(win, { toMid: 1, duration: 0.7, ease: "power4.inOut", onUpdate: applyWindow }, 1.9);
     tl.to(wordText, { opacity: 0.35, duration: 0.7, ease: "power2.out" }, 1.9);
 
-    // ---- 1.90–3.60  video pushes out: scale 1.12 → 1 ----
-    tl.fromTo(media, { scale: 1.12 }, { scale: 1, duration: 1.7, ease: "power2.out" }, 1.9);
-
     // ---- 2.60–3.40  window opens to full screen, corners square off ----
     tl.to(win, { toFull: 1, duration: 0.8, ease: "expo.inOut", onUpdate: applyWindow }, 2.6);
     // ---- 3.15–3.40  frame fades out over the last 0.25s ----
     tl.to(frame, { opacity: 0, duration: 0.25, ease: "none" }, 3.15);
 
-    // ---- 3.00–3.40  centred wordmark leaves; nav comes in ----
+    // ---- 2.60  the ring starts turning, so it's already moving when the window is full ----
+    tl.call(() => ring?.play(), null, 2.6);
+
+    // ---- 3.00–3.40  centred intro wordmark leaves (part of the intro itself) ----
     tl.to(wordText, { opacity: 0, y: -8, duration: 0.4, ease: "power2.inOut" }, 3.0);
+
+    // ---- 3.00–3.40  nav: wordmark, "Hire us", menu ----
     tl.fromTo(
       navItems,
       { opacity: 0, y: -10 },
-      { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: "power3.out" },
+      { opacity: 1, y: 0, duration: 0.28, stagger: 0.06, ease: "power3.out" },
       3.0,
     );
 
-    // ---- 3.10–3.70  headline lines rise; stat fades in and counts up ----
+    // ---- 3.10–3.75  headline lines rise inside their masks ----
+    const lineStagger = 0.1;
     tl.fromTo(
       lines,
       { yPercent: 105 },
-      { yPercent: 0, duration: 0.6 - 0.08 * (lines.length - 1), stagger: 0.08, ease: "power4.out" },
-      3.1,
-    );
-    tl.fromTo(stat, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 3.1);
-    tl.fromTo(
-      counter,
-      { value: 0 },
       {
-        value: target,
-        duration: 0.8,
-        ease: "power2.out",
-        onUpdate: () => (statNum.textContent = Math.round(counter.value)),
+        yPercent: 0,
+        duration: 0.65 - lineStagger * (lines.length - 1),
+        stagger: lineStagger,
+        ease: "power4.out",
       },
       3.1,
     );
 
-    // ---- 3.25–3.80  link cards slide up 24px and fade in ----
+    // ---- 3.20–3.95  ring fades in, scale 0.85 → 1 ----
     tl.fromTo(
-      cards,
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.45, stagger: 0.1, ease: "power3.out" },
-      3.25,
+      ringWrap,
+      { opacity: 0, scale: 0.85 },
+      { opacity: 1, scale: 1, duration: 0.75, ease: "power3.out" },
+      3.2,
     );
 
-    // ---- 3.80  clean up and hand over to the page ----
-    tl.call(finish, null, 3.8);
+    // ---- 3.45–3.85  subline fades up 12px ----
+    tl.fromTo(sub, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.45);
 
-    // Hero content starts hidden (the hero is fully clipped until 1.90 anyway).
-    gsap.set(navItems, { opacity: 0 });
-    gsap.set(stat, { opacity: 0 });
-    gsap.set(cards, { opacity: 0 });
-    gsap.set(lines, { yPercent: 105 });
-    statNum.textContent = "0";
+    // ---- 3.55–4.00  Who/What/For rows fade up 10px; rule and scroll cue fade in ----
+    const factStagger = 0.08;
+    tl.fromTo(
+      facts,
+      { opacity: 0, y: 10 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.45 - factStagger * (facts.length - 1),
+        stagger: factStagger,
+        ease: "power3.out",
+      },
+      3.55,
+    );
+    tl.fromTo(
+      factsRule,
+      { borderTopColor: "rgba(242, 240, 235, 0)" },
+      { borderTopColor: "rgba(242, 240, 235, 0.25)", duration: 0.45, ease: "none" },
+      3.55,
+    );
+    tl.fromTo(scrollCue, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 3.55);
+
+    // ---- 4.00  clean up and hand over to the page ----
+    tl.call(finish, null, 4.0);
 
     if (import.meta.env.DEV) window.__rbIntroTl = tl; // for frame-by-frame checks
 
@@ -245,10 +260,10 @@ export function playIntro({ onComplete } = {}) {
     if (skipRequested) fastForward();
   }
 
-  // ---- start after fonts + (video can play through OR 2.5s), whichever first ----
+  // ---- start after fonts + (ring images loaded OR 2.5s), whichever first ----
   const elapsed = performance.now() / 1000;
   Promise.all([
     document.fonts.ready,
-    Promise.race([videoReady(video), wait(MAX_VIDEO_WAIT - elapsed)]),
+    Promise.race([imagesReady(tileImages), wait(MAX_WAIT - elapsed)]),
   ]).then(build);
 }
