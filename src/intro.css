@@ -1,0 +1,142 @@
+/* =====================================================================
+   Intro: loader (layer 3) + window frame (layer 2)
+   Everything here is inert unless <html> has .intro-play, which only
+   the inline script in index.html adds. No JS = no loader, no clip.
+   ===================================================================== */
+
+html.is-loading {
+  overflow: hidden;
+}
+
+.intro,
+.intro-window {
+  display: none;
+}
+
+/* Layer 1 during the intro: fixed and fully clipped until the window opens */
+html.intro-play .hero {
+  position: fixed;
+  inset: 0;
+  clip-path: inset(50% 50% 50% 50%);
+}
+
+/* --- Layer 2: window frame --- */
+
+html.intro-play .intro-window {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.intro-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border: 2px solid var(--paper);
+  border-radius: 8px;
+  opacity: 0;
+}
+
+/* --- Layer 3: loader --- */
+
+html.intro-play .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--ink);
+  cursor: pointer; /* click anywhere fast-forwards */
+}
+
+html.intro-play .intro.is-open {
+  background: transparent;
+}
+
+/* Centred wrapper: the lockup stays centred because it's a flex child,
+   so growing/shrinking its parts re-centres it with no left offsets. */
+.intro-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-lockup {
+  display: inline-flex;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.intro-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 18%;
+  background: var(--riot);
+  color: var(--paper);
+  font-family: var(--font-logo);
+  font-weight: 560;
+  font-size: 28px;
+  line-height: 1;
+  /* Shown on first paint so the screen is never blank; GSAP takes over. */
+  animation: intro-icon-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-icon span {
+  translate: 0 -0.02em;
+}
+
+.intro-word {
+  flex: none;
+  width: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 0 solid var(--paper);
+  border-radius: 0 8px 8px 0;
+  background: var(--ink);
+}
+
+.intro-word-text {
+  display: inline-block;
+  padding: 0 14px;
+  white-space: nowrap;
+  font-family: var(--font-logo);
+  font-weight: 560;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+}
+
+/* Once the window opens, the word box is only a hole; its text floats on top. */
+.intro.is-open .intro-word {
+  background: transparent;
+  border-color: transparent;
+  overflow: visible;
+}
+
+.intro.is-open .intro-lockup {
+  overflow: visible;
+}
+
+@keyframes intro-icon-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}

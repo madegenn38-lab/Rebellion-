@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rebellious</title>
+    <meta name="description" content="[Rebellious: one-line description]" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo/rebellious-icon-red.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400..700&family=Space+Mono:wght@400;700&display=swap"
+    />
+
+    <!--
+      Decide before first paint which opening runs. Without JS none of these
+      classes exist, so the hero shows as-is: no loader, no clip.
+        intro-play    full intro (first visit this session)
+        intro-skip    seen this session: 0.4s fade to the end state
+        intro-reduced prefers-reduced-motion: 0.3s fade, nothing else
+    -->
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem("rb_intro_seen") === "1";
+        } catch (e) {}
+        html.classList.add("js");
+        if (reduce) {
+          html.classList.add("intro-reduced");
+        } else if (seen) {
+          html.classList.add("intro-skip");
+        } else {
+          html.classList.add("intro-play", "is-loading");
+          // Safety net: if the intro script never starts, show the page.
+          setTimeout(function () {
+            if (!window.__rbIntroStarted) {
+              html.classList.remove("intro-play", "is-loading");
+              html.classList.add("intro-skip");
+            }
+          }, 6000);
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./src/hero.css" />
+    <link rel="stylesheet" href="./src/intro.css" />
+  </head>
+
+  <body>
+    <main id="main">
+      <!-- Layer 1: the real hero -->
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-media">
+          <video
+            class="hero-video"
+            src="./assets/hero.mp4"
+            poster="./assets/hero.jpg"
+            muted
+            playsinline
+            loop
+            autoplay
+            preload="auto"
+            aria-hidden="true"
+          ></video>
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <header class="nav">
+          <a class="nav-logo" href="./" aria-label="Rebellious home">
+            <img src="./assets/logo/rebellious-wordmark-paper.svg" alt="Rebellious" height="24" />
+          </a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">
+            <span class="menu-label">Menu</span>
+            <span class="burger" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </header>
+
+        <h1 class="hero-title">
+          <span class="hero-line">We break</span>
+          <span class="hero-line hero-line--red">the brief.</span>
+        </h1>
+
+        <div class="hero-stat">
+          <p class="hero-stat-label">Launches shipped</p>
+          <p class="hero-stat-value">
+            + [<span class="hero-stat-num" data-count="10">10</span>] and counting
+          </p>
+        </div>
+
+        <nav class="hero-cards" aria-label="Explore">
+          <a class="hero-card" href="#work">
+            <img src="./assets/cards/work.jpg" alt="" width="216" height="144" />
+            <span class="hero-card-label">Our work <span aria-hidden="true">▸</span></span>
+          </a>
+          <a class="hero-card" href="#services">
+            <img src="./assets/cards/services.jpg" alt="" width="216" height="144" />
+            <span class="hero-card-label">Services <span aria-hidden="true">▸</span></span>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <!-- Layer 2: the window. Drives clip-path on .hero; the frame tracks the same rect. -->
+    <div class="intro-window" aria-hidden="true">
+      <div class="intro-frame"></div>
+    </div>
+
+    <!-- Layer 3: the loader (decorative; the real h1 is the hero headline) -->
+    <div class="intro" aria-hidden="true">
+      <div class="intro-center">
+        <div class="intro-lockup">
+          <div class="intro-icon"><span>R</span></div>
+          <div class="intro-word"><span class="intro-word-text">Rebellious</span></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

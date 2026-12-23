@@ -1,0 +1,371 @@
+/* =====================================================================
+   Tokens: Rebellious, "Riot" style
+   ===================================================================== */
+
+:root {
+  --ink: #111111;
+  --paper: #f2f0eb;
+  --riot: #ff3b1f;
+
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "Courier New", monospace;
+  --font-logo: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --pad: 40px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --pad: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+body {
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--riot);
+  outline-offset: 3px;
+}
+
+/* Small uppercase labels and stats */
+.mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Lenis recommended base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* =====================================================================
+   Hero
+   ===================================================================== */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 40% ink, strongest at bottom-left, so the headline stays readable */
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top right,
+    rgba(17, 17, 17, 0.4) 0%,
+    rgba(17, 17, 17, 0.2) 40%,
+    rgba(17, 17, 17, 0) 70%
+  );
+  pointer-events: none;
+}
+
+/* --- Nav --- */
+
+.nav {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px var(--pad);
+}
+
+.nav-logo {
+  display: inline-flex;
+}
+
+.nav-logo img {
+  height: 24px;
+  width: auto;
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.burger {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  border: 1.5px solid var(--paper);
+  border-radius: 50%;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.burger i {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: var(--paper);
+  transition:
+    background-color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-btn:hover .burger {
+  background: var(--paper);
+}
+
+.menu-btn:hover .burger i {
+  background: var(--ink);
+}
+
+.menu-btn:hover .burger i:first-child {
+  transform: translateY(-1px);
+}
+
+.menu-btn:hover .burger i:last-child {
+  transform: translateY(1px);
+}
+
+/* --- Headline --- */
+
+.hero-title {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  bottom: var(--pad);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(56px, 9vw, 150px);
+  line-height: 0.88;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-line--red {
+  color: var(--riot);
+}
+
+/* --- Stat --- */
+
+.hero-stat {
+  position: absolute;
+  z-index: 2;
+  left: 56%;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-stat p {
+  margin: 0;
+}
+
+.hero-stat-label {
+  opacity: 0.7;
+}
+
+.hero-stat-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Link cards --- */
+
+.hero-cards {
+  position: absolute;
+  z-index: 2;
+  right: var(--pad);
+  bottom: var(--pad);
+  display: flex;
+  gap: 12px;
+}
+
+.hero-card {
+  position: relative;
+  display: block;
+  width: 216px;
+  height: 144px;
+  overflow: hidden;
+  border-radius: 4px;
+  text-decoration: none;
+  background: #222;
+}
+
+.hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-card-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero-card:hover img {
+  transform: scale(1.06);
+}
+
+.hero-card:hover .hero-card-label {
+  background: var(--riot);
+  color: var(--paper);
+}
+
+/* --- Phones: stack the bottom content --- */
+
+@media (max-width: 767px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 24px;
+    padding: 96px var(--pad) var(--pad);
+  }
+
+  .hero-title,
+  .hero-stat,
+  .hero-cards {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    translate: none;
+  }
+
+  .hero-stat {
+    order: 1;
+  }
+
+  .hero-title {
+    order: 2;
+  }
+
+  .hero-cards {
+    order: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 216 / 144;
+  }
+
+  .menu-label {
+    display: none;
+  }
+}
+
+/* =====================================================================
+   Non-intro openings (set in index.html before first paint)
+   ===================================================================== */
+
+html.intro-skip .hero {
+  animation: hero-fade 0.4s ease both;
+}
+
+html.intro-reduced .hero {
+  animation: hero-fade 0.3s ease both;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
