@@ -231,7 +231,11 @@ html.lenis body {
   color: rgba(var(--paper-rgb), 0.85);
 }
 
-/* --- 3. The ring (columns 7–12, may bleed off the right edge) --- */
+/* --- 3. The tyre (columns 7–12, may bleed off the right edge) ---
+   A wheel seen tread-on: its axle runs left–right, so the tread faces you and
+   it rolls towards you. Square tiles, exactly the tread's width, are glued
+   round the tread with an even gap. The tyre itself is invisible. The whole
+   wheel leans 45° to the left. */
 
 .ring-wrap {
   position: relative;
@@ -244,14 +248,15 @@ html.lenis body {
 }
 
 .ring-stage {
-  /* Tilt lives here so ring.js reads the same values for its depth maths. */
-  --tilt-x: 68deg;
-  --tilt-z: -18deg;
+  --lean: -45deg; /* negative = top leans to your left */
   --spin: 0deg;
+  --count: 12;
   --stage: min(620px, 44vw, 72svh);
-  --radius: calc(var(--stage) * 0.48);
-  --tile: clamp(90px, calc(var(--stage) * 0.24), 160px);
-  --step: 30deg; /* 360 / 12 tiles */
+  --tile: clamp(90px, calc(var(--stage) * 0.24), 160px); /* = tread width */
+  --gap: calc(var(--tile) * 0.08);
+  --step: calc(360deg / var(--count));
+  /* Circumference = count × (tile + gap), so the gaps are equal all round. */
+  --radius: calc(var(--count) * (var(--tile) + var(--gap)) / 6.2832);
 
   position: relative;
   width: var(--stage);
@@ -266,12 +271,13 @@ html.lenis body {
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: rotateX(var(--tilt-x)) rotateZ(var(--tilt-z));
+  transform: rotateZ(var(--lean));
 }
 
+/* Rolling: rotate about the axle (the X axis). */
 .ring-spin {
   transform-style: preserve-3d;
-  transform: rotateY(var(--spin));
+  transform: rotateX(var(--spin));
 }
 
 .ring-tile {
@@ -281,20 +287,30 @@ html.lenis body {
   width: var(--tile);
   height: var(--tile);
   transform-style: preserve-3d;
-  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--radius));
+  transform: rotateX(calc(var(--i) * var(--step) * -1)) translateZ(var(--radius));
 }
 
-/* Counter-rotation: undo the spin, the tile's angle and the tilt,
-   so each picture stays upright and faces the viewer as it travels. */
+/* The picture is glued flat to the tread, so it follows the curve. */
 .ring-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 4px;
   box-shadow: 0 0 0 1px rgba(var(--paper-rgb), 0.2);
-  transform: rotateY(calc(-1 * (var(--i) * var(--step) + var(--spin))))
-    rotateZ(calc(-1 * var(--tilt-z))) rotateX(calc(-1 * var(--tilt-x)));
+  backface-visibility: hidden;
   will-change: opacity, filter;
+}
+
+/* The back of each tile, seen through the invisible tyre. */
+.ring-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: #1b1b1b;
+  box-shadow: inset 0 0 0 1px rgba(var(--paper-rgb), 0.14);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
 }
 
 /* --- 4. Who / What / For (bottom-right) --- */
@@ -394,8 +410,7 @@ html.lenis body {
 /* Under 480px: 8 tiles, radius about 160px */
 @media (max-width: 479px) {
   .ring-stage {
-    --radius: 160px;
-    --step: 45deg; /* 360 / 8 tiles */
+    --count: 8;
     --tile: 90px;
   }
 

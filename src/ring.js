@@ -1,9 +1,12 @@
-// Slanted 3D ring of project tiles (CSS 3D, driven by GSAP).
+// The tyre: square project tiles glued round the tread of an invisible wheel
+// (CSS 3D, driven by GSAP). The wheel is seen tread-on, leans 45° to the left
+// and rolls towards the viewer.
 //
-// The geometry lives in CSS (src/hero.css, .ring-stage custom properties):
-//   --tilt-x / --tilt-z  the slant,  --radius  the loop size,  --step  degrees between tiles
-// This file only animates --spin (one tween) and, every tick, fades and blurs
-// the tiles at the back of the loop.
+// Geometry lives in CSS (src/hero.css, .ring-stage custom properties):
+//   --lean  the 45° lean,  --tile  tile size = tread width,  --gap  space between tiles,
+//   --count  number of tiles (radius is derived so the gaps stay even).
+// This file only animates --spin (one tween) and, every tick, dims and blurs
+// the tiles as they roll round the back.
 
 import { gsap } from "gsap";
 
@@ -26,53 +29,34 @@ export function initRing(el, { autoplay = true } = {}) {
   if (!el) return { tween: null, play() {} };
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const small = window.matchMedia("(max-width: 479px)");
   const tiles = Array.from(el.querySelectorAll(".ring-tile"));
   const images = tiles.map((t) => t.querySelector("img"));
   const spin = { deg: 0 };
 
-  // Tilt and tile spacing come from CSS so there is one source of truth.
-  let tiltX = 0;
-  let tiltZ = 0;
-  let step = 30;
+  // Tile count comes from CSS (12, or 8 on small phones).
   let count = tiles.length;
   function readGeometry() {
-    const cs = getComputedStyle(el);
-    tiltX = parseFloat(cs.getPropertyValue("--tilt-x")) || 68;
-    tiltZ = parseFloat(cs.getPropertyValue("--tilt-z")) || -18;
-    step = small.matches ? 45 : 30;
-    count = small.matches ? 8 : 12;
+    count = parseInt(getComputedStyle(el).getPropertyValue("--count"), 10) || tiles.length;
   }
 
-  // Depth of a tile on the tilted loop, 0 (back) → 1 (front).
-  // A tile at angle φ sits at (sin φ, 0, cos φ). CSS applies rotateZ(tz) first
-  // (y becomes sin φ · sin tz), then rotateX(tx) (z becomes y·sin tx + z·cos tx).
-  // Positive z points at the viewer; dividing by the largest possible z gives -1…1.
-  function depth(phiDeg) {
-    const phi = rad(phiDeg);
-    const tx = rad(tiltX);
-    const tz = rad(tiltZ);
-    const y1 = Math.sin(phi) * Math.sin(tz); // after rotateZ
-    const z = y1 * Math.sin(tx) + Math.cos(phi) * Math.cos(tx); // after rotateX
-    const max = Math.hypot(Math.sin(tz) * Math.sin(tx), Math.cos(tx));
-    return (z / max + 1) / 2;
-  }
-
-  // ---- every tick: back tiles at 30% opacity with a 2px blur ----
+  // ---- every tick: tiles fade and blur as they roll away from you ----
+  // A tile at angle θ round the axle is cos θ towards you: 1 at the front, -1 at the back.
   function updateDepth() {
+    const step = 360 / count;
     for (let i = 0; i < count; i++) {
-      const t = depth(i * step + spin.deg);
+      const t = (Math.cos(rad(spin.deg - i * step)) + 1) / 2;
       const eased = t * t * (3 - 2 * t); // smoothstep: crisp front, soft back
       images[i].style.opacity = (BACK_OPACITY + (1 - BACK_OPACITY) * eased).toFixed(3);
       images[i].style.filter = `blur(${(BACK_BLUR * (1 - eased)).toFixed(2)}px)`;
     }
   }
 
-  // ---- one tween: --spin 0 → 360deg over 45s, linear, forever ----
+  // ---- one tween: --spin 0 → -360deg over 45s, linear, forever ----
+  // Negative so the front of the tread moves down: the tyre rolls towards you.
   const tween = reduceMotion
     ? null
     : gsap.to(spin, {
-        deg: 360,
+        deg: -360,
         duration: TURN_SECONDS,
         ease: "none",
         repeat: -1,
@@ -86,6 +70,7 @@ export function initRing(el, { autoplay = true } = {}) {
   el.addEventListener("pointerenter", slow);
   el.addEventListener("pointerleave", resume);
 
+  const small = window.matchMedia("(max-width: 479px)");
   const onBreakpoint = () => {
     readGeometry();
     updateDepth();
@@ -97,7 +82,6 @@ export function initRing(el, { autoplay = true } = {}) {
   if (tween) gsap.ticker.add(updateDepth);
 
   current = {
-    el,
     tween,
     cleanup() {
       tween?.kill();
