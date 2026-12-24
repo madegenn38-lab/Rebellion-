@@ -1,24 +1,28 @@
-// Opening sequence: logo tile → wordmark → the wordmark box becomes a window
-// that opens onto the hero (word-sized → 58vw×58vh → full screen).
-// One GSAP timeline; every block below is commented with its time range.
+// Opening sequence: logo tile → wordmark → the logo's outline opens as a window
+// onto the hero, in one move, until it leaves past the edges of the screen.
+//
+// The tile's entrance (0.6s) is CSS, so it runs from first paint while the fonts
+// and images load. Everything after it is one GSAP timeline; each block below is
+// commented with its time range, counted from the moment the tile has landed.
 
 import { gsap } from "gsap";
+import { CustomEase } from "gsap/CustomEase";
 import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(SplitText);
+gsap.registerPlugin(CustomEase, SplitText);
+
+// Same curve as --intro-ease in intro.css.
+CustomEase.create("intro", "0.6, 0, 0, 1");
 
 const SESSION_KEY = "rb_intro_seen";
-const MAX_WAIT = 2.5; // seconds after page start
-const START_AT = 0.4; // the icon tile is already shown by CSS on first paint
+const MAX_WAIT = 2.5; // seconds after page start; then play with whatever has loaded
+const OPEN = 1.3; // when the window starts to open
+const OPEN_FOR = 1.2; // how long it takes
+const RADIUS = 8; // px, same as the logo's corners
+const PAST_EDGE = 24; // px the outline travels beyond the screen, so it leaves cleanly
 
 const $ = (sel) => document.querySelector(sel);
 const lerp = (a, b, t) => a + (b - a) * t;
-const lerpRect = (a, b, t) => ({
-  x: lerp(a.x, b.x, t),
-  y: lerp(a.y, b.y, t),
-  w: lerp(a.w, b.w, t),
-  h: lerp(a.h, b.h, t),
-});
 
 function wait(seconds) {
   return new Promise((resolve) => setTimeout(resolve, Math.max(0, seconds) * 1000));
@@ -30,17 +34,17 @@ function imagesReady(images) {
   );
 }
 
-/** Centred mid-size window: 58vw × 58vh, or 86vw × 44vh under 768px. */
-function midRect(vw, vh) {
-  const small = vw < 768;
-  const w = vw * (small ? 0.86 : 0.58);
-  const h = vh * (small ? 0.44 : 0.58);
-  return { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
+function fontsReady() {
+  return Promise.all([
+    document.fonts.load('560 24px "Instrument Sans"'),
+    document.fonts.load('700 96px "Roboto Mono"'),
+    document.fonts.load('400 13px "Space Mono"'),
+  ]).catch(() => {});
 }
 
 /**
  * @param {{ ring?: { play: () => void }, onComplete?: () => void }} options
- *   ring: the ring from initRing(…, { autoplay: false }); it starts turning at 2.60.
+ *   ring: the ring from initRing(…, { autoplay: false }); it starts turning as the window opens.
  */
 export function playIntro({ ring, onComplete } = {}) {
   window.__rbIntroStarted = true;
@@ -50,49 +54,60 @@ export function playIntro({ ring, onComplete } = {}) {
   const intro = $(".intro");
   const introWindow = $(".intro-window");
   const frame = $(".intro-frame");
+  const lockup = $(".intro-lockup");
   const icon = $(".intro-icon");
   const word = $(".intro-word");
   const wordText = $(".intro-word-text");
-  const hero = $(".hero");
   const navItems = [$(".nav-logo"), $(".nav-tagline"), $(".nav-hire"), $(".menu-btn")];
   const sub = $(".hero-sub");
-  const ringWrap = $(".ring-wrap");
   const scrollCue = $(".hero-scroll");
   const tileImages = gsap.utils.toArray(".ring-tile img");
 
   main.setAttribute("aria-busy", "true");
 
   let tl = null;
+  let title = null; // SplitText of the headline
   let finished = false;
   let skipRequested = false;
-  // 0 → 1: word rect → mid rect; then 0 → 1: mid rect → full screen.
-  const win = { open: false, toMid: 0, toFull: 0 };
 
-  // ---- window geometry (re-read every frame, so it survives resizes) ----
-  function applyWindow() {
-    if (!win.open) return;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const wr = word.getBoundingClientRect();
-    const wordRect = { x: wr.left, y: wr.top, w: wr.width, h: wr.height };
-    const full = { x: 0, y: 0, w: vw, h: vh };
-    const r = lerpRect(lerpRect(wordRect, midRect(vw, vh), win.toMid), full, win.toFull);
-    const radius = 8 * (1 - win.toFull);
+  // ---- window geometry: 0 = the logo's outline, 1 = just past the screen ----
+  const win = { open: false, p: 0, from: null, to: null };
 
-    const top = r.y;
-    const right = vw - (r.x + r.w);
-    const bottom = vh - (r.y + r.h);
-    const left = r.x;
-    hero.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)`;
-
-    frame.style.left = `${r.x}px`;
-    frame.style.top = `${r.y}px`;
-    frame.style.width = `${r.w}px`;
-    frame.style.height = `${r.h}px`;
-    frame.style.borderRadius = `${radius}px`;
+  function measureWindow() {
+    const r = lockup.getBoundingClientRect();
+    win.from = { x: r.left, y: r.top, w: r.width, h: r.height };
+    win.to = {
+      x: -PAST_EDGE,
+      y: -PAST_EDGE,
+      w: introWindow.clientWidth + PAST_EDGE * 2,
+      h: introWindow.clientHeight + PAST_EDGE * 2,
+    };
   }
 
-  window.addEventListener("resize", applyWindow);
+  function applyWindow() {
+    if (!win.open) return;
+    const { from, to, p } = win;
+    frame.style.left = `${lerp(from.x, to.x, p)}px`;
+    frame.style.top = `${lerp(from.y, to.y, p)}px`;
+    frame.style.width = `${lerp(from.w, to.w, p)}px`;
+    frame.style.height = `${lerp(from.h, to.h, p)}px`;
+  }
+
+  function openWindow() {
+    measureWindow();
+    win.open = true;
+    frame.style.borderRadius = `${RADIUS}px`;
+    html.classList.add("intro-open"); // the outline moves from the logo to the frame
+    applyWindow();
+    ring?.play();
+  }
+
+  function onResize() {
+    if (!win.open) return;
+    measureWindow();
+    applyWindow();
+  }
+  window.addEventListener("resize", onResize);
 
   // ---- fast-forward on any click or key ----
   function fastForward() {
@@ -107,18 +122,19 @@ export function playIntro({ ring, onComplete } = {}) {
   window.addEventListener("pointerdown", fastForward);
   window.addEventListener("keydown", fastForward);
 
-  // ---- 4.00: hand the page over ----
+  // ---- hand the page over ----
   function finish() {
     if (finished) return;
     finished = true;
     window.removeEventListener("pointerdown", fastForward);
     window.removeEventListener("keydown", fastForward);
-    window.removeEventListener("resize", applyWindow);
+    window.removeEventListener("resize", onResize);
 
     intro.remove();
     introWindow.remove();
-    hero.style.clipPath = "";
-    html.classList.remove("intro-play", "is-loading");
+    title?.revert(); // back to the plain headline: no masks left behind
+    gsap.set([...navItems, sub, scrollCue], { clearProps: "all" });
+    html.classList.remove("intro-play", "intro-open", "is-loading");
     html.classList.add("intro-done");
     main.setAttribute("aria-busy", "false");
     try {
@@ -131,118 +147,84 @@ export function playIntro({ ring, onComplete } = {}) {
 
   function build() {
     const chars = SplitText.create(wordText, { type: "chars", mask: "chars" }).chars;
-    // Natural width of the outlined word box (text + padding + 2px borders),
-    // measured after splitting so the masks are included.
-    const naturalWidth = wordText.offsetWidth + 4;
-    const lines = SplitText.create(".hero-line", { type: "lines", mask: "lines" }).lines;
+    title = SplitText.create(".hero-line", { type: "lines", mask: "lines" });
+    // Measured after splitting, so the masks are included.
+    const wordWidth = Math.ceil(wordText.getBoundingClientRect().width);
 
     tl = gsap.timeline({ paused: true });
 
-    // ---- 0.00–0.35  icon tile fades in from scale 0.8 ----
-    // (Also done by CSS on first paint; playback starts at START_AT.)
-    tl.fromTo(
-      icon,
-      { opacity: 0, scale: 0.8 },
-      { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out", immediateRender: false },
-      0,
-    );
-
-    // ---- 0.45–1.05  word box grows to the right (lockup stays centred) ----
-    tl.set(word, { borderWidth: 2 }, 0.45);
-    tl.fromTo(word, { width: 0 }, { width: naturalWidth, duration: 0.6, ease: "power4.inOut" }, 0.45);
-
-    // ---- 0.60–1.15  wordmark characters rise into their masks ----
-    const charStagger = 0.035;
-    const charDur = Math.max(0.25, 0.55 - charStagger * (chars.length - 1));
+    // ---- 0.00–0.70  the outline grows to the right (the logo stays centred) ----
+    tl.to(word, { width: wordWidth, duration: 0.7, ease: "intro" }, 0);
+    // ---- 0.15–0.88  and the letters rise into it ----
     tl.fromTo(
       chars,
       { yPercent: 110 },
-      { yPercent: 0, duration: charDur, stagger: charStagger, ease: "power3.out" },
-      0.6,
+      { yPercent: 0, duration: 0.5, stagger: 0.025, ease: "power3.out" },
+      0.15,
     );
 
-    // ---- 1.15–1.55  hold ----
+    // ---- 0.95–1.30  the tile folds away; only the outlined name is left ----
+    tl.to(icon, { width: 0, duration: 0.35, ease: "intro" }, 0.95);
 
-    // ---- 1.55–1.90  icon collapses; only the outlined word box remains ----
-    tl.to(icon, { width: 0, duration: 0.35, ease: "power3.inOut" }, 1.55);
-    tl.to(word, { borderRadius: 8, duration: 0.35, ease: "power3.inOut" }, 1.55);
+    // ---- 1.30–2.50  the outline opens as a window, in one move, off the screen ----
+    tl.call(openWindow, null, OPEN);
+    tl.to(win, { p: 1, duration: OPEN_FOR, ease: "intro", onUpdate: applyWindow }, OPEN);
+    // ---- 1.30–1.85  its dark inside clears, and the wordmark goes with it ----
+    tl.to(frame, { backgroundColor: "rgba(17, 17, 17, 0)", duration: 0.55, ease: "intro" }, OPEN);
+    tl.to(wordText, { opacity: 0, duration: 0.28, ease: "intro" }, OPEN);
 
-    // ---- 1.90  the word box becomes a window onto the hero ----
-    tl.call(
-      () => {
-        win.open = true;
-        intro.classList.add("is-open"); // ink background off, box becomes a hole
-        gsap.set(frame, { opacity: 1 });
-        applyWindow();
-      },
-      null,
-      1.9,
+    // The hero moves into place while the window opens, and is settled by the
+    // time the window has passed. The tyre is already there, rolling.
+
+    // ---- 1.30–2.12  headline lines rise (nearly home before the window reaches them) ----
+    tl.fromTo(
+      title.lines,
+      { yPercent: 105 },
+      { yPercent: 0, duration: 0.7, stagger: 0.06, ease: "power3.out" },
+      OPEN,
     );
-
-    // ---- 1.90–2.60  window opens to the centred mid rect; wordmark dims ----
-    tl.to(win, { toMid: 1, duration: 0.7, ease: "power4.inOut", onUpdate: applyWindow }, 1.9);
-    tl.to(wordText, { opacity: 0.35, duration: 0.7, ease: "power2.out" }, 1.9);
-
-    // ---- 2.60–3.40  window opens to full screen, corners square off ----
-    tl.to(win, { toFull: 1, duration: 0.8, ease: "expo.inOut", onUpdate: applyWindow }, 2.6);
-    // ---- 3.15–3.40  frame fades out over the last 0.25s ----
-    tl.to(frame, { opacity: 0, duration: 0.25, ease: "none" }, 3.15);
-
-    // ---- 2.60  the ring starts turning, so it's already moving when the window is full ----
-    tl.call(() => ring?.play(), null, 2.6);
-
-    // ---- 3.00–3.40  centred intro wordmark leaves (part of the intro itself) ----
-    tl.to(wordText, { opacity: 0, y: -8, duration: 0.4, ease: "power2.inOut" }, 3.0);
-
-    // ---- 3.00–3.40  nav: wordmark, tagline, "Hire us", menu ----
+    // ---- 1.75–2.33  nav: wordmark, tagline, "Hire us", menu ----
     tl.fromTo(
       navItems,
       { opacity: 0, y: -10 },
-      { opacity: 1, y: 0, duration: 0.4 - 0.06 * (navItems.length - 1), stagger: 0.06, ease: "power3.out" },
-      3.0,
+      { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: "power3.out" },
+      OPEN + 0.45,
     );
-
-    // ---- 3.10–3.75  headline lines rise inside their masks ----
-    const lineStagger = 0.1;
+    // ---- 1.75–2.25  subline ----
     tl.fromTo(
-      lines,
-      { yPercent: 105 },
-      {
-        yPercent: 0,
-        duration: 0.65 - lineStagger * (lines.length - 1),
-        stagger: lineStagger,
-        ease: "power4.out",
-      },
-      3.1,
+      sub,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+      OPEN + 0.45,
     );
-
-    // ---- 3.20–3.95  ring fades in, scale 0.85 → 1 ----
+    // ---- 1.95–2.45  scroll cue ----
     tl.fromTo(
-      ringWrap,
-      { opacity: 0, scale: 0.85 },
-      { opacity: 1, scale: 1, duration: 0.75, ease: "power3.out" },
-      3.2,
+      scrollCue,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.5, ease: "power2.out" },
+      OPEN + 0.65,
     );
 
-    // ---- 3.45–3.85  subline fades up 12px ----
-    tl.fromTo(sub, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.45);
-
-    // ---- 3.55–4.00  scroll cue fades in ----
-    tl.fromTo(scrollCue, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 3.55);
-
-    // ---- 4.00  clean up and hand over to the page ----
-    tl.call(finish, null, 4.0);
+    // ---- 2.50  clean up and hand over to the page ----
+    tl.call(finish, null, OPEN + OPEN_FOR);
 
     if (import.meta.env.DEV) window.__rbIntroTl = tl; // for frame-by-frame checks
 
-    tl.play(START_AT);
+    tl.play();
     if (skipRequested) fastForward();
   }
 
-  // ---- start after fonts + (ring images loaded OR 2.5s), whichever first ----
-  const elapsed = performance.now() / 1000;
-  Promise.all([
-    document.fonts.ready,
-    Promise.race([imagesReady(tileImages), wait(MAX_WAIT - elapsed)]),
-  ]).then(build);
+  // ---- start once the tile has landed AND (fonts + tyre images are in, or 2.5s is up) ----
+  const tileLanded = Promise.all(
+    intro.getAnimations({ subtree: true }).map((a) => a.finished),
+  ).catch(() => {});
+  const assets = Promise.all([fontsReady(), imagesReady(tileImages)]);
+  const giveUp = wait(MAX_WAIT - performance.now() / 1000);
+
+  Promise.all([tileLanded, Promise.race([assets, giveUp])])
+    .then(build)
+    .catch((error) => {
+      console.error(error);
+      finish(); // never leave anyone stuck on the loader
+    });
 }

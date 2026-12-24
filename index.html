@@ -7,16 +7,13 @@
     <meta name="description" content="[Rebellious: one-line description]" />
     <link rel="icon" type="image/svg+xml" href="./assets/logo/rebellious-icon-red.svg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400..700&family=Space+Mono:wght@400;700&display=swap"
-    />
+    <!-- Fonts are self-hosted (src/fonts.css); these two are needed straight away. -->
+    <link rel="preload" href="./assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/roboto-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <!--
       Decide before first paint which opening runs. Without JS none of these
-      classes exist, so the hero shows as-is: no loader, no clip.
+      classes exist, so the hero shows as-is: no loader.
         intro-play    full intro (first visit this session)
         intro-skip    seen this session: 0.4s fade to the end state
         intro-reduced prefers-reduced-motion: 0.3s fade, nothing else
@@ -47,11 +44,26 @@
       })();
     </script>
 
+    <link rel="stylesheet" href="./src/fonts.css" />
     <link rel="stylesheet" href="./src/hero.css" />
     <link rel="stylesheet" href="./src/intro.css" />
   </head>
 
   <body>
+    <!-- The loader comes first, so the page can never flash up before it. -->
+    <!-- Layer 2: the window. One box paints the dark screen around and inside itself. -->
+    <div class="intro-window" aria-hidden="true">
+      <div class="intro-frame"></div>
+    </div>
+
+    <!-- Layer 3: the loader's logo (decorative; the real h1 is the hero headline) -->
+    <div class="intro" aria-hidden="true">
+      <div class="intro-lockup">
+        <div class="intro-icon"><span>R</span></div>
+        <div class="intro-word"><span class="intro-word-text">Rebellious</span></div>
+      </div>
+    </div>
+
     <main id="main">
       <!-- Layer 1: the real hero -->
       <section class="hero" aria-label="Introduction">
@@ -104,21 +116,6 @@
         <p class="hero-scroll">Scroll ↓</p>
       </section>
     </main>
-
-    <!-- Layer 2: the window. Drives clip-path on .hero; the frame tracks the same rect. -->
-    <div class="intro-window" aria-hidden="true">
-      <div class="intro-frame"></div>
-    </div>
-
-    <!-- Layer 3: the loader (decorative; the real h1 is the hero headline) -->
-    <div class="intro" aria-hidden="true">
-      <div class="intro-center">
-        <div class="intro-lockup">
-          <div class="intro-icon"><span>R</span></div>
-          <div class="intro-word"><span class="intro-word-text">Rebellious</span></div>
-        </div>
-      </div>
-    </div>
 
     <script type="module" src="./src/main.js"></script>
   </body>

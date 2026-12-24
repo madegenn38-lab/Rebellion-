@@ -9,8 +9,8 @@ const introPlays = html.classList.contains("intro-play");
 // Smooth scroll, except for people who asked for reduced motion.
 const lenis = reduceMotion ? null : new Lenis({ autoRaf: true });
 
-// The ring waits for the intro (it starts turning at 2.60); otherwise it turns
-// straight away. Under reduced motion it never turns (handled in ring.js).
+// The ring waits for the intro (it starts turning as the window opens); otherwise
+// it turns straight away. Under reduced motion it never turns (handled in ring.js).
 const ring = initRing(document.querySelector(".ring-stage"), { autoplay: !introPlays });
 
 if (introPlays) {

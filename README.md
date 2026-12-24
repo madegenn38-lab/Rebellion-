@@ -12,12 +12,14 @@ npm run build    # production build in dist/
 
 ## What's here
 
-- **Opening sequence**: logo tile → wordmark → the wordmark box opens as a window onto the hero.
-  Timeline in `src/intro.js` (each block commented with its time range), styles in `src/intro.css`.
-- **Hero**: "Rebel against norms." headline, subline, Who/What/For block and a slanted 3D ring of
-  project tiles that turns slowly (`src/ring.js`, geometry in `src/hero.css` under `.ring-stage`).
-  Works without JS (static ring).
-- Stack: Vite, vanilla JS, GSAP 3 + SplitText, Lenis.
+- **Opening sequence**: logo tile → wordmark → the logo's outline opens, in one move, as a window
+  onto the finished hero. Timeline in `src/intro.js` (each block commented with its time range),
+  styles in `src/intro.css`. The hero is painted underneath the whole time and never clipped.
+- **Hero**: "Rebel against norms." headline, subline, and a leaning tyre of project tiles that rolls
+  slowly towards you (`src/ring.js`, geometry in `src/hero.css` under `.ring-stage`).
+  Works without JS (static tyre).
+- **Fonts**: self-hosted in `assets/fonts/`, declared in `src/fonts.css`.
+- Stack: Vite, vanilla JS, GSAP 3 (SplitText, CustomEase), Lenis.
 
 Copy in `[brackets]` is placeholder. `assets/work/tile-0*.jpg` are placeholder project images; the
 logo SVGs in `assets/logo/` are outlined from Instrument Sans (wght 560).

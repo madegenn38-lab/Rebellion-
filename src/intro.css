@@ -1,8 +1,19 @@
 /* =====================================================================
-   Intro: loader (layer 3) + window frame (layer 2)
-   Everything here is inert unless <html> has .intro-play, which only
-   the inline script in index.html adds. No JS = no loader, no clip.
+   Intro: the window (layer 2) and the logo (layer 3), over the real hero.
+   Everything here is inert unless <html> has .intro-play, which only the
+   inline script in index.html adds. No JS = no loader.
+
+   The dark screen is painted by one element, .intro-frame: its huge
+   box-shadow covers everything outside it, its background covers the inside.
+   Opening the window = growing that box while its inside clears. The hero
+   underneath is laid out and painted the whole time and is never clipped.
    ===================================================================== */
+
+:root {
+  /* Slow to leave, quick through the middle, long soft landing.
+     Same curve as the "intro" ease in intro.js. */
+  --intro-ease: cubic-bezier(0.6, 0, 0, 1);
+}
 
 html.is-loading {
   overflow: hidden;
@@ -13,102 +24,109 @@ html.is-loading {
   display: none;
 }
 
-/* Layer 1 during the intro: fixed and fully clipped until the window opens */
-html.intro-play .hero {
-  position: fixed;
-  inset: 0;
-  clip-path: inset(50% 50% 50% 50%);
-}
-
-/* --- Layer 2: window frame --- */
+/* --- Layer 2: the window --- */
 
 html.intro-play .intro-window {
   display: block;
   position: fixed;
   inset: 0;
   z-index: 90;
+  overflow: hidden;
   pointer-events: none;
+  will-change: transform; /* its own layer: opening it never repaints the hero */
 }
 
+/* Until the window opens this is a dot in the middle, all ink. */
 .intro-frame {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  border: 2px solid var(--paper);
-  border-radius: 8px;
-  opacity: 0;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  box-shadow: 0 0 0 200vmax var(--ink);
 }
 
-/* --- Layer 3: loader --- */
+/* --- Layer 3: the logo --- */
 
 html.intro-play .intro {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--ink);
-  cursor: pointer; /* click anywhere fast-forwards */
-}
-
-html.intro-play .intro.is-open {
-  background: transparent;
-}
-
-/* Centred wrapper: the lockup stays centred because it's a flex child,
-   so growing/shrinking its parts re-centres it with no left offsets. */
-.intro-center {
-  position: absolute;
-  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  cursor: pointer; /* click anywhere fast-forwards */
 }
 
+/* A centred flex child, so it re-centres itself as its parts grow and shrink.
+   With the wordmark at zero width it's exactly the 44px tile. */
 .intro-lockup {
-  display: inline-flex;
+  position: relative;
+  flex: none;
+  display: flex;
   height: 44px;
   overflow: hidden;
   border-radius: 8px;
+  /* Starts on first paint, so the screen is never empty while things load. */
+  animation: intro-tile-in 0.6s var(--intro-ease) both;
 }
 
+/* One outline round the whole logo, the same red as the tile. */
+.intro-lockup::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--riot);
+  border-radius: inherit;
+}
+
+/* The moment the window opens, the frame takes the outline over. */
+html.intro-open .intro-lockup::after {
+  border-color: transparent;
+}
+
+html.intro-open .intro-frame {
+  border-color: var(--riot);
+}
+
+/* Right-aligned contents: as the tile narrows, the logo's left edge wipes
+   over the letter instead of dragging it along. */
 .intro-icon {
   flex: none;
+  display: flex;
+  justify-content: flex-end;
   width: 44px;
-  height: 44px;
+  overflow: hidden;
+  background: var(--riot);
+}
+
+.intro-icon span {
+  flex: none;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  border-radius: 18%;
-  background: var(--riot);
-  color: var(--paper);
+  width: 44px;
+  height: 44px;
   font-family: var(--font-logo);
   font-weight: 560;
   font-size: 28px;
   line-height: 1;
-  /* Shown on first paint so the screen is never blank; GSAP takes over. */
-  animation: intro-icon-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.intro-icon span {
+  color: var(--paper);
   translate: 0 -0.02em;
+  animation: intro-letter-in 0.6s var(--intro-ease) both;
 }
 
 .intro-word {
   flex: none;
-  width: 0;
-  height: 44px;
   display: flex;
   align-items: center;
+  width: 0;
   overflow: hidden;
-  border: 0 solid var(--paper);
-  border-radius: 0 8px 8px 0;
-  background: var(--ink);
 }
 
 .intro-word-text {
-  display: inline-block;
+  flex: none;
   padding: 0 14px;
   white-space: nowrap;
   font-family: var(--font-logo);
@@ -119,29 +137,22 @@ html.intro-play .intro.is-open {
   color: var(--paper);
 }
 
-/* Once the window opens, the word box is only a hole; its text floats on top. */
-.intro.is-open .intro-word {
-  background: transparent;
-  border-color: transparent;
-  overflow: visible;
+/* The tight letter-spacing makes each letter's reveal mask narrower than the
+   letter itself. Widen the masks so no edge is shaved off (margins cancel it). */
+.intro-word-text > * {
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
 }
 
-.intro.is-open .intro-lockup {
-  overflow: visible;
-}
-
-/* The window opens onto the light hero, so the centred wordmark turns ink. */
-.intro.is-open .intro-word-text {
-  color: var(--fg);
-}
-
-@keyframes intro-icon-in {
+@keyframes intro-tile-in {
   from {
-    opacity: 0;
-    scale: 0.8;
+    scale: 0;
   }
-  to {
-    opacity: 1;
-    scale: 1;
+}
+
+@keyframes intro-letter-in {
+  from {
+    translate: 0 110%;
+    rotate: 45deg;
   }
 }
