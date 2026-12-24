@@ -43,6 +43,7 @@
     <link rel="stylesheet" href="./src/fonts.css" />
     <link rel="stylesheet" href="./src/hero.css" />
     <link rel="stylesheet" href="./src/about.css" />
+    <link rel="stylesheet" href="./src/norms.css" />
     <link rel="stylesheet" href="./src/intro.css" />
   </head>
 
@@ -62,6 +63,9 @@
     </div>
 
     <main id="main">
+      <!-- The dark sheet behind the norms section (src/norms.css) -->
+      <div class="night" aria-hidden="true"></div>
+
       <!-- Layer 1: the real hero -->
       <section class="hero" aria-label="Introduction">
         <header class="nav">
@@ -115,11 +119,13 @@
 
       <!-- About. No divider before or after: the page just keeps going. -->
       <section class="about" aria-label="About Rebellious">
-        <p class="about-name">Rebellious</p>
-        <p class="about-text">
-          Most brands are drowning in good ideas. We find the one worth fighting for, then build the
-          launch, the process and the campaigns to carry it.
-        </p>
+        <div class="lead">
+          <p class="lead-name">Rebellious</p>
+          <p class="lead-text">
+            Most brands are drowning in good ideas. We find the one worth fighting for, then build the
+            launch, the process and the campaigns to carry it.
+          </p>
+        </div>
       </section>
 
       <!-- Agency services: holds the screen while the records change, one per service.
@@ -202,6 +208,21 @@
               </div>
           </div>
         </div>
+      </section>
+
+      <!-- Norms we break. What everyone says goes in <del>, what we say goes in <ins>. -->
+      <section class="norms" aria-labelledby="norms-title">
+        <div class="lead">
+          <h2 class="lead-name" id="norms-title">Norms we break</h2>
+          <p class="lead-text">Every brand gets the same advice. We took a red pen to it.</p>
+        </div>
+        <ul class="norms-list" role="list">
+          <li class="norm">Post <span class="norm-swap"><del><span>every day.</span></del> <ins>when it matters.</ins></span></li>
+          <li class="norm">Copy <span class="norm-swap"><del><span>what works.</span></del> <ins>no one.</ins></span></li>
+          <li class="norm">Sales down? New <span class="norm-swap"><del><span>logo.</span></del> <ins>idea.</ins></span></li>
+          <li class="norm">Let AI do the <span class="norm-swap"><del><span>creative.</span></del> <ins>busywork.</ins></span></li>
+          <li class="norm">Play it <span class="norm-swap"><del><span>safe.</span></del> <ins>loud.</ins></span></li>
+        </ul>
       </section>
     </main>
 

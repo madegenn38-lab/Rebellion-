@@ -1,5 +1,6 @@
-// About: the statement rises into view, then "Agency services" holds the screen
-// while the records change, one per service, as you scroll.
+// About: the statement rises into view (as does the one that opens each later
+// section), then "Agency services" holds the screen while the records change,
+// one per service, as you scroll.
 //
 // The holding itself is plain CSS (position: sticky in about.css), so nothing
 // ever fights the scroll. This file turns scroll distance into one number,
@@ -26,16 +27,16 @@ const through = (t, a, b) => smooth(clamp01((t - a) / (b - a)));
 /** @param {{ still?: boolean }} options  still: reduced motion, leave everything laid out as it is */
 export function initAbout({ still = false } = {}) {
   if (still) return;
-  revealStatement();
+  gsap.utils.toArray(".lead").forEach(revealLead);
   runServices();
 }
 
-function revealStatement() {
-  const texts = gsap.utils.toArray(".about-name, .about-text");
+function revealLead(lead) {
+  const texts = [...lead.children];
   gsap.set(texts, { autoAlpha: 0 });
 
   ScrollTrigger.create({
-    trigger: ".about-text",
+    trigger: lead,
     start: "top 84%",
     once: true,
     onEnter() {

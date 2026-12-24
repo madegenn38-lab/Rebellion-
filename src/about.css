@@ -3,17 +3,23 @@
    No dividers and no background of their own: one page, one long scroll.
    ===================================================================== */
 
-/* --- 1. The statement --- */
+/* --- 1. The statement ---
+   .lead is a name on the left and one statement on the right. It also opens
+   the sections after this one. */
 
 .about {
+  padding: 26svh 0 34svh;
+}
+
+.lead {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 20px;
-  padding: 26svh var(--pad) 34svh;
+  padding: 0 var(--pad);
 }
 
-.about-name,
-.about-text {
+.lead-name,
+.lead-text {
   margin: 0;
   font-family: var(--font-logo);
   font-weight: 560;
@@ -22,18 +28,18 @@
   letter-spacing: -0.035em;
 }
 
-.about-name {
+.lead-name {
   grid-column: 1 / 5;
   letter-spacing: -0.045em; /* as in the wordmark */
 }
 
-.about-text {
+.lead-text {
   grid-column: 6 / 12;
   text-wrap: pretty;
 }
 
 /* Reveal masks: room for descenders; the margin cancels it out. */
-.about .line-mask {
+.lead .line-mask {
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
 }
@@ -309,11 +315,14 @@
 
 @media (max-width: 899px) {
   .about {
-    display: block;
     padding-block: 16svh 26svh;
   }
 
-  .about-text {
+  .lead {
+    display: block;
+  }
+
+  .lead-text {
     margin-top: 18px;
   }
 

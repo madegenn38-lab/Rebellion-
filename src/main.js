@@ -2,6 +2,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { initAbout } from "./about.js";
 import { playIntro } from "./intro.js";
+import { initNorms } from "./norms.js";
 import { initRing } from "./ring.js";
 
 const html = document.documentElement;
@@ -17,6 +18,7 @@ lenis?.on("scroll", ScrollTrigger.update);
 const ring = initRing(document.querySelector(".ring-stage"), { autoplay: !introPlays });
 
 initAbout({ still: reduceMotion });
+initNorms({ still: reduceMotion });
 
 if (introPlays) {
   // Lenis stays stopped until the intro hands over.

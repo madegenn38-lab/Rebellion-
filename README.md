@@ -21,6 +21,9 @@ npm run build    # production build in dist/
 - **About** (`src/about.js`, `src/about.css`): a short statement, then "Agency services", which holds
   the screen while the records change, one per service. To add a service, add a `.service` and a
   `.record` in `index.html` and its sleeve art in `assets/records/`; the scroll length adjusts itself.
+- **Norms we break** (`src/norms.js`, `src/norms.css`): the page goes dark and your scroll runs a red pen
+  through each norm; the answer rises under it. To add one, copy a `.norm` in `index.html`: what everyone
+  says goes in `<del>`, what we say goes in `<ins>`.
 - **Fonts**: self-hosted in `assets/fonts/`, declared in `src/fonts.css`.
 - Stack: Vite, vanilla JS, GSAP 3 (SplitText, CustomEase), Lenis.
 
