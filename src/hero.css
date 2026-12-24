@@ -256,14 +256,15 @@ html.lenis body {
   align-self: center;
   justify-self: center;
   margin-right: calc(var(--pad) * -1);
+  translate: 40px 0;
 }
 
 .ring-stage {
-  --lean: -45deg; /* negative = top leans to your left */
+  --lean: -20deg; /* negative = top leans to your left */
   --spin: 0deg;
-  --count: 12;
+  --count: 10;
   --stage: min(620px, 44vw, 72svh);
-  --tile: clamp(90px, calc(var(--stage) * 0.24), 160px); /* = tread width */
+  --tile: clamp(100px, calc(var(--stage) * 0.36), 240px); /* = tread width */
   --gap: calc(var(--tile) * 0.08);
   --step: calc(360deg / var(--count));
   /* Circumference = count × (tile + gap), so the gaps are equal all round. */
@@ -324,40 +325,6 @@ html.lenis body {
   backface-visibility: hidden;
 }
 
-/* --- 4. Who / What / For (bottom-right) --- */
-
-.hero-facts {
-  position: relative;
-  z-index: 3;
-  grid-column: 9 / -1;
-  grid-row: 3;
-  justify-self: end;
-  align-self: end;
-  width: 100%;
-  max-width: 340px;
-  margin: 0;
-  padding-top: 16px;
-  border-top: 1px solid rgba(var(--fg-rgb), 0.2);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.fact {
-  display: flex;
-}
-
-.fact dt {
-  flex: none;
-  width: 56px;
-  color: var(--riot);
-  text-transform: uppercase;
-}
-
-.fact dd {
-  margin: 0;
-}
-
 /* --- 5. Scroll cue (bottom-left) --- */
 
 .hero-scroll {
@@ -388,6 +355,7 @@ html.lenis body {
   }
 
   .hero-copy {
+    align-self: stretch; /* flush left, not centred, once stacked */
     margin-top: 32px;
   }
 
@@ -398,19 +366,17 @@ html.lenis body {
   .ring-wrap {
     align-self: center;
     margin: 24px 0;
+    translate: none;
   }
 
   .ring-stage {
     --stage: min(80vw, 620px);
+    --tile: clamp(90px, calc(var(--stage) * 0.24), 160px);
     /* Reserve the loop's full height (plus perspective growth) so the
        front tiles don't ride up over the subline. */
     height: calc(var(--radius) * 2 + var(--tile) * 1.5);
   }
 
-  .hero-facts {
-    align-self: stretch;
-    max-width: none;
-  }
 
   .hero-scroll {
     align-self: flex-start;

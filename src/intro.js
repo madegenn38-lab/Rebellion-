@@ -57,8 +57,6 @@ export function playIntro({ ring, onComplete } = {}) {
   const navItems = [$(".nav-logo"), $(".nav-hire"), $(".menu-btn")];
   const sub = $(".hero-sub");
   const ringWrap = $(".ring-wrap");
-  const facts = gsap.utils.toArray(".hero-facts .fact");
-  const factsRule = $(".hero-facts");
   const scrollCue = $(".hero-scroll");
   const tileImages = gsap.utils.toArray(".ring-tile img");
 
@@ -229,26 +227,7 @@ export function playIntro({ ring, onComplete } = {}) {
     // ---- 3.45–3.85  subline fades up 12px ----
     tl.fromTo(sub, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.45);
 
-    // ---- 3.55–4.00  Who/What/For rows fade up 10px; rule and scroll cue fade in ----
-    const factStagger = 0.08;
-    tl.fromTo(
-      facts,
-      { opacity: 0, y: 10 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.45 - factStagger * (facts.length - 1),
-        stagger: factStagger,
-        ease: "power3.out",
-      },
-      3.55,
-    );
-    tl.fromTo(
-      factsRule,
-      { borderTopColor: "rgba(17, 17, 17, 0)" },
-      { borderTopColor: "rgba(17, 17, 17, 0.2)", duration: 0.45, ease: "none" },
-      3.55,
-    );
+    // ---- 3.55–4.00  scroll cue fades in ----
     tl.fromTo(scrollCue, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 3.55);
 
     // ---- 4.00  clean up and hand over to the page ----
