@@ -1,0 +1,310 @@
+/* =====================================================================
+   Concept projects: three posters for invented brands, each with a short note.
+   Every poster is one line and one scene, seen from above in afternoon light.
+   As written here each scene is at its end; work.js plays it as you scroll.
+   ===================================================================== */
+
+.work {
+  padding: 16svh 0 24svh;
+}
+
+.concept {
+  margin-top: 20svh;
+}
+
+.work .lead + .concept {
+  margin-top: 16svh;
+}
+
+/* --- 1. The poster ---
+   Everything inside is sized in --u, 1/700 of the poster's height, so a scene
+   keeps its proportions at any size. */
+
+.poster {
+  --u: calc(100cqh / 700);
+
+  container-type: size;
+  position: relative;
+  height: min(74svh, 58vw); /* leaves room for its note on the same screen */
+  margin: 0 var(--pad);
+  overflow: hidden;
+  border-radius: 3px;
+  content-visibility: auto; /* off screen: not drawn, animations paused */
+}
+
+.poster-line {
+  position: absolute;
+  left: calc(44 * var(--u));
+  top: calc(36 * var(--u));
+  z-index: 2;
+  margin: 0;
+}
+
+/* --- 2. The note under it --- */
+
+.concept-note {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+  margin-top: 26px;
+  padding: 0 var(--pad);
+}
+
+.concept-note > div {
+  grid-column: 1 / 6;
+}
+
+.concept-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(22px, min(2.4vw, 4.8svh), 44px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.concept-kind,
+.concept-text {
+  margin: 0;
+  font-family: var(--font-logo);
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.42;
+}
+
+.concept-kind {
+  margin-top: 0.35em;
+  color: rgba(var(--fg-rgb), 0.62);
+}
+
+.concept-text {
+  grid-column: 6 / 12;
+  max-width: 31em;
+  padding-top: 0.3em;
+  text-wrap: pretty;
+}
+
+/* --- 3. p.m.: the cup is a sundial ---
+   The dial's centre is the cup. --from and --to are where the shadow starts and
+   lands, --reach is how far away a.m. and p.m. are painted (work.js reads them). */
+
+.poster--pm {
+  background: #f7b23c;
+}
+
+.poster--pm .poster-line {
+  font: italic 400 calc(112 * var(--u)) / 0.9 "Instrument Serif", serif;
+  letter-spacing: -0.02em;
+  color: #2a1107;
+}
+
+.dial {
+  --from: -68deg;
+  --to: 50deg;
+  --reach: 380px;
+
+  position: absolute;
+  left: 62%;
+  top: 74%;
+  width: calc(1200 * var(--u));
+  height: calc(1200 * var(--u));
+  translate: -50% -50%;
+  overflow: visible;
+}
+
+.dial-shadow {
+  stroke-width: 244px;
+  stroke-linecap: round;
+}
+
+.dial-shadow--handle {
+  stroke-width: 34px;
+}
+
+.dial-words {
+  font: italic 400 128px "Instrument Serif", serif;
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+  fill: #fffaf0;
+}
+
+.dial-words--sun {
+  opacity: 0.4;
+}
+
+.dial-am {
+  transform: rotate(var(--from)) translateY(calc(var(--reach) * -1)) rotate(calc(var(--from) * -1)) translateY(0.2em);
+}
+
+.dial-pm {
+  transform: rotate(var(--to)) translateY(calc(var(--reach) * -1)) rotate(calc(var(--to) * -1)) translateY(0.2em);
+}
+
+/* --- 4. yawn: the card goes to bed --- */
+
+.poster--yawn {
+  background: #c3d0ea;
+}
+
+.poster--yawn .poster-line {
+  font: 500 calc(42 * var(--u)) / 1.16 "Unbounded", sans-serif;
+  letter-spacing: -0.045em;
+  color: #16213f;
+}
+
+.bed {
+  position: absolute;
+  left: 69%;
+  top: 0;
+}
+
+.bed img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+
+/* The pillow with the card on it. */
+.bed-pillow {
+  left: calc(-420 * var(--u));
+  top: calc(-30 * var(--u));
+  width: calc(840 * var(--u));
+}
+
+.bed-duvet {
+  left: calc(-1700 * var(--u));
+  top: calc(290 * var(--u));
+  width: calc(2700 * var(--u));
+  will-change: transform;
+}
+
+/* Tucked in, it breathes. */
+.is-asleep .bed-duvet {
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    translate: 0 calc(-7 * var(--u));
+  }
+}
+
+/* --- 5. Last: a track from above --- */
+
+.poster--last {
+  background: var(--riot);
+}
+
+.poster--last .poster-line {
+  font: italic 800 calc(118 * var(--u)) / 0.86 "Barlow Condensed", sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.track {
+  --lane: calc(86 * var(--u));
+
+  position: absolute;
+  inset: auto 0 calc(-2 * var(--u));
+  height: calc(var(--lane) * 5);
+  background: repeating-linear-gradient(rgba(255, 255, 255, 0.92) 0 calc(4 * var(--u)), transparent 0 var(--lane));
+}
+
+.track-finish {
+  position: absolute;
+  inset: 0 auto 0 41%;
+  width: calc(16 * var(--u));
+  background: #fff;
+}
+
+/* Painted on the ground; the outline keeps the lane lines off the letters. */
+.track-name {
+  position: absolute;
+  right: calc(48 * var(--u));
+  top: 50%;
+  translate: 0 -53%;
+  font: italic 800 calc(334 * var(--u)) / 1 "Barlow Condensed", sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #fff;
+  -webkit-text-stroke: calc(38 * var(--u)) var(--riot);
+  paint-order: stroke fill;
+  transition: color 0.5s ease;
+}
+
+/* The name waits for the last runner. */
+.is-running:not(.is-finished) .track-name {
+  color: #ff6b54; /* solid, so the lane lines don't show through it */
+}
+
+.runners {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* =====================================================================
+   Under 900px: taller posters, the note in one column
+   ===================================================================== */
+
+@media (max-width: 899px) {
+  .concept,
+  .work .lead + .concept {
+    margin-top: 12svh;
+  }
+
+  .poster {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .concept-note {
+    display: block;
+    margin-top: 18px;
+  }
+
+  .concept-text {
+    margin-top: 10px;
+  }
+
+  .poster-line {
+    left: 5cqw;
+    top: 4.4cqw;
+  }
+
+  .poster--pm {
+    --u: calc(100cqw / 640);
+  }
+
+  .dial {
+    --from: -34deg;
+    --to: 38deg;
+    --reach: 330px;
+
+    left: 44%;
+    top: 76%;
+  }
+
+  .bed {
+    left: 50%;
+    top: 24cqh;
+  }
+
+  .poster--yawn {
+    --u: calc(100cqh / 860);
+  }
+
+  .poster--last {
+    --u: calc(100cqh / 760);
+  }
+
+  .track-finish {
+    left: 19%;
+  }
+
+  .track-name {
+    right: calc(24 * var(--u));
+    font-size: calc(188 * var(--u));
+  }
+}

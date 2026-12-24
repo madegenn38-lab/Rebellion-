@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  Source of the bed in the "yawn" concept poster (assets/concepts/yawn-*.webp).
+  Open with ?pillow or ?duvet and export with a transparent background:
+    pillow + card   840 x 560 at 1.6x
+    duvet           2700 x 440 at 1.3x
+  1px here = 1 poster unit (--u in src/work.css). The bed's anchor is the middle of the card.
+-->
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Unbounded; font-weight: 500; src: url("../assets/fonts/unbounded-basic.woff2"); }
+  body { margin: 0; overflow: hidden; }
+  .view { display: none; position: relative; overflow: hidden; }
+  .view:target, .show { display: block; }
+  svg { position: absolute; overflow: visible; }
+  #pillow { width: 840px; height: 560px; }
+  #pillow svg { left: 80px; top: 54px; width: 680px; height: 425px; }
+  .card { position: absolute; left: 312px; top: 188px; width: 216px; height: 342px; border-radius: 17px; rotate: -4deg;
+    background: linear-gradient(150deg, #22305c, #141d3a 60%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 10px 26px -6px rgba(28,44,92,.6); }
+  .card b { position: absolute; left: 0; right: 0; top: 34px; font: 500 46px/1 Unbounded; letter-spacing: -.06em; text-align: center; color: #eef3fd; }
+  .card i { position: absolute; left: 50%; top: 122px; width: 46px; height: 36px; border-radius: 7px; translate: -50% 0;
+    background: linear-gradient(90deg, transparent 47%, rgba(60,40,0,.35) 47% 53%, transparent 53%),
+      linear-gradient(transparent 46%, rgba(60,40,0,.35) 46% 54%, transparent 54%), linear-gradient(135deg, #f1dca2, #bd9750); }
+  #duvet { width: 2700px; height: 440px; }
+  #duvet svg { left: 500px; top: 40px; width: 2400px; height: 900px; }
+</style>
+<div class="view" id="pillow">
+<svg viewBox="0 0 640 400">
+                <defs>
+                  <radialGradient id="yawn-pillow" cx="0.46" cy="0.4" r="0.72">
+                    <stop offset="0" stop-color="#ffffff" />
+                    <stop offset="0.6" stop-color="#f6f8fd" />
+                    <stop offset="1" stop-color="#d3ddf0" />
+                  </radialGradient>
+                  <filter id="soft-10" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" /></filter>
+                  <filter id="soft-22" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="22" /></filter>
+                </defs>
+                <path d="M74 66C180 40 460 40 566 66C594 72 602 92 598 116C584 172 584 236 598 292C602 318 594 336 566 342C460 366 180 366 74 342C46 336 38 318 42 292C56 236 56 172 42 116C38 92 46 72 74 66Z" fill="#5f76ab" opacity="0.5" filter="url(#soft-22)" transform="translate(6 16)" />
+                <path d="M74 56C180 30 460 30 566 56C594 62 602 82 598 106C584 162 584 226 598 282C602 308 594 326 566 332C460 356 180 356 74 332C46 326 38 308 42 282C56 226 56 162 42 106C38 82 46 62 74 56Z" fill="url(#yawn-pillow)" />
+                <g fill="none" stroke="#b9c7e4" stroke-linecap="round" filter="url(#soft-10)" opacity="0.8">
+                  <path d="M70 80C120 104 150 130 176 168" stroke-width="12" />
+                  <path d="M570 80C520 104 490 130 464 168" stroke-width="12" />
+                  <path d="M66 310C110 290 140 270 160 246" stroke-width="10" />
+                  <path d="M574 310C530 290 500 270 480 246" stroke-width="10" />
+                </g>
+              </svg>
+  <div class="card"><b>yawn</b><i></i></div>
+</div>
+<div class="view" id="duvet">
+<svg viewBox="0 0 2400 900">
+                  <defs>
+                    <linearGradient id="yawn-duvet" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#5b7bd0" />
+                      <stop offset="0.5" stop-color="#4c6cc4" />
+                      <stop offset="1" stop-color="#3f5db3" />
+                    </linearGradient>
+                    <path id="yawn-hem" d="M-900 66C-600 78 -200 82 0 72C200 54 380 66 560 62C760 58 900 64 1004 48C1062 38 1078 14 1112 9C1150 3 1250 3 1288 9C1322 14 1338 38 1396 48C1500 64 1640 58 1840 62C2020 66 2200 52 2400 68C2700 80 3000 70 3300 66L3300 154C3000 158 2700 168 2400 156C2200 142 2020 154 1840 150C1640 146 1500 154 1392 140C1336 132 1320 112 1286 106C1250 100 1150 100 1114 106C1080 112 1064 132 1008 140C900 154 760 146 560 150C380 154 200 144 0 160C-200 170 -600 166 -900 154Z" />
+                    <filter id="soft-10b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" /></filter>
+                    <filter id="soft-26" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26" /></filter>
+                  </defs>
+                  <use href="#yawn-hem" fill="#31467f" opacity="0.5" filter="url(#soft-10b)" transform="translate(4 -10)" />
+                  <path d="M-900 100L3300 100L3300 900L-900 900Z" fill="url(#yawn-duvet)" />
+                  <g fill="none" stroke-linecap="round" filter="url(#soft-26)">
+                    <path d="M1092 150C1080 300 1040 470 960 900" stroke="#1d3377" stroke-width="54" opacity="0.5" />
+                    <path d="M1312 150C1326 300 1364 470 1450 900" stroke="#1d3377" stroke-width="54" opacity="0.5" />
+                    <path d="M1200 170C1196 330 1206 520 1200 900" stroke="#8fabf2" stroke-width="120" opacity="0.5" />
+                    <path d="M700 190C660 380 600 560 480 900" stroke="#8fabf2" stroke-width="60" opacity="0.4" />
+                    <path d="M840 180C800 380 780 600 700 900" stroke="#1d3377" stroke-width="44" opacity="0.32" />
+                    <path d="M1700 190C1750 380 1800 560 1930 900" stroke="#8fabf2" stroke-width="60" opacity="0.4" />
+                    <path d="M1570 180C1600 380 1640 600 1720 900" stroke="#1d3377" stroke-width="44" opacity="0.32" />
+                    <path d="M330 190C300 380 260 600 150 900" stroke="#1d3377" stroke-width="44" opacity="0.28" />
+                    <path d="M2070 190C2100 380 2140 600 2250 900" stroke="#1d3377" stroke-width="44" opacity="0.28" />
+                  </g>
+                  <use href="#yawn-hem" fill="#1d3377" opacity="0.55" filter="url(#soft-10b)" transform="translate(0 12)" />
+                  <use href="#yawn-hem" fill="#eef3fd" />
+                </svg>
+</div>
+<script>
+  document.getElementById(location.search.slice(1) || "pillow").classList.add("show");
+</script>

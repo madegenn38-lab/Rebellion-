@@ -44,6 +44,7 @@
     <link rel="stylesheet" href="./src/hero.css" />
     <link rel="stylesheet" href="./src/about.css" />
     <link rel="stylesheet" href="./src/norms.css" />
+    <link rel="stylesheet" href="./src/work.css" />
     <link rel="stylesheet" href="./src/intro.css" />
   </head>
 
@@ -214,7 +215,7 @@
       <section class="norms" aria-labelledby="norms-title">
         <div class="lead">
           <h2 class="lead-name" id="norms-title">Norms we break</h2>
-          <p class="lead-text">Every brand gets the same advice. We took a red pen to it.</p>
+          <p class="lead-text">Every brand gets the same advice. <br />We took a red pen to it.</p>
         </div>
         <ul class="norms-list" role="list">
           <li class="norm">Post <span class="norm-swap"><del><span>every day.</span></del> <ins>when it matters.</ins></span></li>
@@ -223,6 +224,92 @@
           <li class="norm">Let AI do the <span class="norm-swap"><del><span>creative.</span></del> <ins>busywork.</ins></span></li>
           <li class="norm">Play it <span class="norm-swap"><del><span>safe.</span></del> <ins>loud.</ins></span></li>
         </ul>
+      </section>
+
+      <!-- Concept projects: invented brands, one per service. Each poster is one line and one
+           scene, drawn in code; scrolling plays the scene (src/work.js). -->
+      <section class="work" aria-labelledby="work-title">
+        <div class="lead">
+          <h2 class="lead-name" id="work-title">Concept projects</h2>
+          <p class="lead-text">The brands are made up. <br />The problems are real.</p>
+        </div>
+
+        <article class="concept">
+          <div class="poster poster--pm" role="img" aria-label="Poster for p.m.: “Mornings are taken.” A coffee cup seen from above works as a sundial. Its shadow swings past noon and lands on the name.">
+            <p class="poster-line">Mornings<br />are taken.</p>
+            <svg class="dial" viewBox="-600 -600 1200 1200">
+              <defs>
+                <mask id="pm-shade" maskUnits="userSpaceOnUse" x="-700" y="-700" width="1400" height="1400">
+                  <line class="dial-shadow" x2="291" y2="-244" stroke="#fff" />
+                </mask>
+                <clipPath id="pm-surface"><circle r="102" /></clipPath>
+                <radialGradient id="pm-coffee" cx="0.42" cy="0.4" r="0.75">
+                  <stop offset="0" stop-color="#6b3a1a" />
+                  <stop offset="0.7" stop-color="#4a230e" />
+                  <stop offset="1" stop-color="#3a1a0a" />
+                </radialGradient>
+                <linearGradient id="pm-china" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fffdf8" />
+                  <stop offset="1" stop-color="#ecdfc8" />
+                </linearGradient>
+              </defs>
+              <!-- a.m. and p.m. are painted on the ground twice: faint in the sun, and
+                   bright wherever the cup's shadow falls on them. -->
+              <g class="dial-words dial-words--sun"><text class="dial-am">a.m.</text><text class="dial-pm">p.m.</text></g>
+              <line class="dial-shadow" x2="291" y2="-244" stroke="#b9680f" />
+              <line class="dial-shadow dial-shadow--handle" x1="131" y1="102" x2="340" y2="-73" stroke="#b9680f" />
+              <g class="dial-words" mask="url(#pm-shade)"><text class="dial-am">a.m.</text><text class="dial-pm">p.m.</text></g>
+              <g>
+                <rect x="90" y="-18" width="94" height="36" rx="18" transform="rotate(38)" fill="#f3e8d5" />
+                <circle r="125" fill="url(#pm-china)" />
+                <circle r="112" fill="#d9c7a8" />
+                <circle r="102" fill="#2a1107" />
+                <g clip-path="url(#pm-surface)"><circle class="dial-lit" r="102" cx="14" cy="-12" fill="url(#pm-coffee)" /></g>
+                <circle r="101" fill="none" stroke="#b07a45" stroke-width="2.5" opacity="0.65" />
+              </g>
+            </svg>
+          </div>
+          <div class="concept-note">
+            <div>
+              <h3 class="concept-name">p.m.</h3>
+              <p class="concept-kind">Concept: launch strategy for a coffee brand</p>
+            </div>
+            <p class="concept-text">Every coffee brand fights for 8am. So launch at 2pm, when nobody else is talking, and own the afternoon.</p>
+          </div>
+        </article>
+
+        <article class="concept">
+          <div class="poster poster--yawn" role="img" aria-label="Poster for yawn: “Nothing happened to your money today.” A bank card lies asleep on a pillow with the duvet pulled up.">
+            <p class="poster-line">Nothing happened<br />to your money<br />today.</p>
+            <!-- Two pictures, not live shapes: soft shadows are slow to draw mid-scroll. Source: art/yawn-bed.html -->
+            <div class="bed">
+              <img class="bed-pillow" src="./assets/concepts/yawn-pillow.webp" srcset="./assets/concepts/yawn-pillow@2x.webp 2x" alt="" width="966" height="644" loading="lazy" decoding="sync" />
+              <img class="bed-duvet" src="./assets/concepts/yawn-duvet.webp" srcset="./assets/concepts/yawn-duvet@2x.webp 2x" alt="" width="2700" height="440" loading="lazy" decoding="sync" />
+            </div>
+          </div>
+          <div class="concept-note">
+            <div>
+              <h3 class="concept-name">yawn</h3>
+              <p class="concept-kind">Concept: process design for a savings bank</p>
+            </div>
+            <p class="concept-text">New banks work hard to look exciting. Nobody wants excitement from a bank. So the whole team gets one rule for every ad, email and alert: if it’s exciting, cut it.</p>
+          </div>
+        </article>
+
+        <article class="concept">
+          <div class="poster poster--last" role="img" aria-label="Poster for Last: “Someone has to be Last.” A running track seen from above. The pack crossed the finish line long ago and one runner is still coming.">
+            <p class="poster-line">Someone<br />has to be</p>
+            <div class="track"><i class="track-finish"></i><span class="track-name">Last</span></div>
+            <canvas class="runners"></canvas>
+          </div>
+          <div class="concept-note">
+            <div>
+              <h3 class="concept-name">Last</h3>
+              <p class="concept-kind">Concept: a campaign for running shoes</p>
+            </div>
+            <p class="concept-text">Running ads are about winning, and most runners never will. So sell to the back of the race. Film whoever finishes last, and make them the star.</p>
+          </div>
+        </article>
       </section>
     </main>
 

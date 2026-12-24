@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Source of the three record sleeves (assets/records/*.jpg): each square is 1000px, exported at 900px. -->
+<meta charset="utf-8"><style>
+@font-face{font-family:RM;font-weight:100 700;src:url(../assets/fonts/roboto-mono-latin.woff2)}
+@font-face{font-family:IS;font-weight:400 700;src:url(../assets/fonts/instrument-sans-latin.woff2)}
+@font-face{font-family:SM;src:url(../assets/fonts/space-mono-latin.woff2)}
+*{box-sizing:border-box}body{margin:0;display:flex}
+.c{position:relative;width:1000px;height:1000px;flex:none;overflow:hidden}
+.c>svg.art{position:absolute;inset:0}
+.w{position:absolute;left:56px;top:46px;font:560 54px/1 IS;letter-spacing:-.045em}
+.n{position:absolute;right:56px;top:56px;font:400 26px/1 SM;letter-spacing:.04em}
+.t{position:absolute;left:52px;bottom:52px;font:700 84px/.92 RM;letter-spacing:-.06em}
+/* card stock: soft light from top left, the ring the record wears into the cover, scuffed edges, print grain */
+.c::before{content:"";position:absolute;inset:0;z-index:2;background:
+ radial-gradient(circle closest-side at 50% 50%,transparent 90.5%,rgba(255,255,255,.11) 92%,rgba(255,255,255,.03) 93.4%,rgba(0,0,0,.11) 94.2%,transparent 96.6%),
+ linear-gradient(135deg,rgba(255,255,255,.13),transparent 38%,transparent 62%,rgba(0,0,0,.16));
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.12),inset 0 0 26px rgba(0,0,0,.14)}
+.c::after{content:"";position:absolute;inset:0;z-index:3;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+<div class="c" style="background:#ff3b1f;color:#f2f0eb"><svg class="art" viewBox="0 0 1000 1000"><circle cx="500" cy="1010" r="560" fill="#111"/><rect x="496" y="250" width="8" height="205" fill="#f2f0eb"/><circle cx="500" cy="232" r="30" fill="#f2f0eb"/></svg><div class="w">Rebellious</div><div class="n">RBL 001</div><div class="t">Launch<br>strategy</div></div>
+<div class="c" style="background:#111;color:#f2f0eb"><svg class="art" id="grid" viewBox="0 0 1000 1000"></svg><div class="w">Rebellious</div><div class="n">RBL 002</div><div class="t">Process<br>design</div></div>
+<div class="c" style="background:#f2f0eb;color:#111"><svg class="art" id="arcs" viewBox="0 0 1000 1000"></svg><div class="w">Rebellious</div><div class="n">RBL 003</div><div class="t">Campaigns</div></div>
+<script>
+// Process: a square is worked, step by step, into a circle. The last one is right.
+const g=document.getElementById("grid");let h="";const n=6,m=3,s=104,gap=(888-n*s)/(n-1);
+for(let r=0;r<m;r++)for(let c=0;c<n;c++){const k=(r*n+c)/(n*m-1);h+=`<rect x="${56+c*(s+gap)}" y="${236+r*(s+gap)}" width="${s}" height="${s}" rx="${k*s/2}" fill="${k===1?"#ff3b1f":"#f2f0eb"}"/>`}g.innerHTML=h;
+// Campaigns: one signal, getting louder.
+const a=document.getElementById("arcs");h="";for(let i=0;i<7;i++){const R=130+i*118;h+=`<circle cx="0" cy="560" r="${R}" fill="none" stroke="${i===3?"#ff3b1f":"#111"}" stroke-width="${16+i*7}"/>`}h+=`<circle cx="0" cy="560" r="62" fill="#111"/><rect x="0" y="770" width="1000" height="230" fill="#f2f0eb"/><rect x="0" y="0" width="1000" height="150" fill="#f2f0eb"/>`;a.innerHTML=h;
+</script>

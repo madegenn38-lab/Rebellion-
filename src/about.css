@@ -326,6 +326,10 @@
     margin-top: 18px;
   }
 
+  .lead-text br {
+    display: none;
+  }
+
   .services-stage {
     --sleeve: min(58vw, 38svh);
   }

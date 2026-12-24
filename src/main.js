@@ -4,6 +4,7 @@ import { initAbout } from "./about.js";
 import { playIntro } from "./intro.js";
 import { initNorms } from "./norms.js";
 import { initRing } from "./ring.js";
+import { initWork } from "./work.js";
 
 const html = document.documentElement;
 const reduceMotion = html.classList.contains("intro-reduced");
@@ -19,6 +20,7 @@ const ring = initRing(document.querySelector(".ring-stage"), { autoplay: !introP
 
 initAbout({ still: reduceMotion });
 initNorms({ still: reduceMotion });
+initWork({ still: reduceMotion });
 
 if (introPlays) {
   // Lenis stays stopped until the intro hands over.

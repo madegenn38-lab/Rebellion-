@@ -24,8 +24,12 @@ npm run build    # production build in dist/
 - **Norms we break** (`src/norms.js`, `src/norms.css`): the page goes dark and your scroll runs a red pen
   through each norm; the answer rises under it. To add one, copy a `.norm` in `index.html`: what everyone
   says goes in `<del>`, what we say goes in `<ins>`.
+- **Concept projects** (`src/work.js`, `src/work.css`): three posters for invented brands, one per service.
+  Scrolling plays each scene once: a cup's shadow lands on the name, a bank card is tucked into bed, the
+  last runner finishes. Words are in `index.html`; the scenes are drawn in code, except the bed, which is
+  two pictures in `assets/concepts/` (source in `art/yawn-bed.html`).
 - **Fonts**: self-hosted in `assets/fonts/`, declared in `src/fonts.css`.
-- Stack: Vite, vanilla JS, GSAP 3 (SplitText, CustomEase), Lenis.
+- Stack: Vite, vanilla JS, GSAP 3 (SplitText, CustomEase, ScrollTrigger), Lenis.
 
 Copy in `[brackets]` is placeholder. `assets/work/tile-0*.jpg` are placeholder project images; the
 logo SVGs in `assets/logo/` are outlined from Instrument Sans (wght 560).
