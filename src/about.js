@@ -40,6 +40,10 @@ function revealLead(lead) {
     start: "top 84%",
     once: true,
     onEnter() {
+      // SplitText cuts a line at every <br>, even one that's hidden on small screens.
+      const html = texts.map((text) => text.innerHTML);
+      lead.querySelectorAll("br").forEach((br) => br.getClientRects().length || br.remove());
+
       const split = SplitText.create(texts, { type: "lines", mask: "lines", linesClass: "line" });
       gsap.set(texts, { autoAlpha: 1 });
       gsap.from(split.lines, {
@@ -47,7 +51,10 @@ function revealLead(lead) {
         duration: 1,
         stagger: 0.09,
         ease: "power3.out",
-        onComplete: () => split.revert(),
+        onComplete() {
+          split.revert();
+          texts.forEach((text, i) => (text.innerHTML = html[i]));
+        },
       });
     },
   });

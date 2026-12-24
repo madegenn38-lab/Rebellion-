@@ -25,8 +25,9 @@ npm run build    # production build in dist/
   through each norm; the answer rises under it. To add one, copy a `.norm` in `index.html`: what everyone
   says goes in `<del>`, what we say goes in `<ins>`.
 - **Concept projects** (`src/work.js`, `src/work.css`): three posters for invented brands, one per service.
-  Scrolling plays each scene once: a cup's shadow lands on the name, a bank card is tucked into bed, the
-  last runner finishes. Words are in `index.html`; the scenes are drawn in code, except the bed, which is
+  They're a stack of cards: each holds the screen while its scene plays, then the next rises over it and
+  pushes it back. A cup's shadow lands on the name, a bank card is tucked into bed, the last runner
+  finishes. Words are in `index.html`; the scenes are drawn in code, except the bed, which is
   two pictures in `assets/concepts/` (source in `art/yawn-bed.html`).
 - **Fonts**: self-hosted in `assets/fonts/`, declared in `src/fonts.css`.
 - Stack: Vite, vanilla JS, GSAP 3 (SplitText, CustomEase, ScrollTrigger), Lenis.

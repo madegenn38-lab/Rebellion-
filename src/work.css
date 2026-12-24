@@ -1,35 +1,102 @@
 /* =====================================================================
-   Concept projects: three posters for invented brands, each with a short note.
-   Every poster is one line and one scene, seen from above in afternoon light.
-   As written here each scene is at its end; work.js plays it as you scroll.
+   Concept projects: three cards for invented brands, each a poster with a short
+   note under it. Every poster is one line and one scene, seen from above in
+   afternoon light. As written here the cards just follow each other, with each
+   scene at its end: that's what you get without JS or with reduced motion.
    ===================================================================== */
 
 .work {
   padding: 16svh 0 24svh;
 }
 
-.concept {
-  margin-top: 20svh;
-}
+/* --- 1. The cards --- */
 
-.work .lead + .concept {
+.concepts {
   margin-top: 16svh;
+  padding: 0 var(--pad);
 }
 
-/* --- 1. The poster ---
+.concept + .concept {
+  margin-top: 12svh;
+}
+
+.concept-card {
+  --depth: 0; /* how many cards have come in front of this one (work.js) */
+
+  position: relative;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow:
+    0 -18px 50px -20px rgba(var(--ink-rgb), 0.3),
+    0 30px 60px -34px rgba(var(--ink-rgb), 0.35);
+}
+
+/* Live: a stack. Each card holds the screen for a while, then the next one rises
+   over it and pushes it back, so only a strip of it still shows along the top. */
+
+.work.is-live {
+  --top: max(44px, 6svh); /* above a card: room for the strips */
+  --under: max(16px, 3svh); /* below a card */
+  --hold: 45svh; /* how long a card stays before the next one starts to rise */
+}
+
+.is-live .concept {
+  position: sticky;
+  top: var(--top);
+}
+
+.is-live .concept + .concept {
+  margin-top: calc(var(--hold) + var(--under));
+}
+
+.is-live .concepts::after {
+  content: "";
+  display: block;
+  height: var(--hold);
+}
+
+.is-live .concept-card {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--top) - var(--under));
+  transform: translateY(calc(var(--depth) * -14px)) scale(calc(1 - var(--depth) * 0.06));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* The light falls off as it goes back. */
+.is-live .concept-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: var(--ink);
+  opacity: calc(var(--depth) * 0.16);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* --- 2. The poster ---
    Everything inside is sized in --u, 1/700 of the poster's height, so a scene
-   keeps its proportions at any size. */
+   keeps its proportions at any size. (On a squarer poster the width sets --u.) */
 
 .poster {
-  --u: calc(100cqh / 700);
+  --u: min(100cqh / 700, 100cqw / 1260);
 
   container-type: size;
   position: relative;
   height: min(74svh, 58vw); /* leaves room for its note on the same screen */
-  margin: 0 var(--pad);
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 6px 6px 0 0;
   content-visibility: auto; /* off screen: not drawn, animations paused */
+}
+
+.is-live .poster {
+  flex: 1; /* whatever the note leaves */
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
 }
 
 .poster-line {
@@ -40,14 +107,13 @@
   margin: 0;
 }
 
-/* --- 2. The note under it --- */
+/* --- 3. The note under it --- */
 
 .concept-note {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 20px;
-  margin-top: 26px;
-  padding: 0 var(--pad);
+  padding: 24px clamp(20px, 3vw, 44px) 28px;
 }
 
 .concept-note > div {
@@ -74,6 +140,7 @@
 .concept-kind {
   margin-top: 0.35em;
   color: rgba(var(--fg-rgb), 0.62);
+  text-wrap: pretty;
 }
 
 .concept-text {
@@ -83,7 +150,7 @@
   text-wrap: pretty;
 }
 
-/* --- 3. p.m.: the cup is a sundial ---
+/* --- 4. p.m.: the cup is a sundial ---
    The dial's centre is the cup. --from and --to are where the shadow starts and
    lands, --reach is how far away a.m. and p.m. are painted (work.js reads them). */
 
@@ -139,7 +206,7 @@
   transform: rotate(var(--to)) translateY(calc(var(--reach) * -1)) rotate(calc(var(--to) * -1)) translateY(0.2em);
 }
 
-/* --- 4. yawn: the card goes to bed --- */
+/* --- 5. yawn: the card goes to bed --- */
 
 .poster--yawn {
   background: #c3d0ea;
@@ -154,7 +221,7 @@
 .bed {
   position: absolute;
   left: 69%;
-  top: 0;
+  top: max(0px, 100cqh - 722 * var(--u)); /* the duvet always reaches the bottom */
 }
 
 .bed img {
@@ -177,9 +244,13 @@
   will-change: transform;
 }
 
-/* Tucked in, it breathes. */
+/* Tucked in, it breathes (until the next card covers it). */
 .is-asleep .bed-duvet {
   animation: breathe 2.6s ease-in-out infinite alternate;
+}
+
+.is-covered .bed-duvet {
+  animation-play-state: paused;
 }
 
 @keyframes breathe {
@@ -188,7 +259,7 @@
   }
 }
 
-/* --- 5. Last: a track from above --- */
+/* --- 6. Last: a track from above --- */
 
 .poster--last {
   background: var(--riot);
@@ -245,58 +316,40 @@
 }
 
 /* =====================================================================
-   Under 900px: taller posters, the note in one column
+   A poster that's taller than wide, or nearly (phones, upright tablets):
+   the scene moves to the middle, under the line
    ===================================================================== */
 
-@media (max-width: 899px) {
-  .concept,
-  .work .lead + .concept {
-    margin-top: 12svh;
-  }
-
-  .poster {
-    height: auto;
-    aspect-ratio: 4 / 5;
-  }
-
-  .concept-note {
-    display: block;
-    margin-top: 18px;
-  }
-
-  .concept-text {
-    margin-top: 10px;
-  }
-
+@container (max-aspect-ratio: 5/4) {
   .poster-line {
     left: 5cqw;
     top: 4.4cqw;
   }
 
-  .poster--pm {
-    --u: calc(100cqw / 640);
+  .poster--pm > * {
+    --u: min(100cqh / 880, 100cqw / 640);
   }
 
   .dial {
-    --from: -34deg;
-    --to: 38deg;
+    --from: -30deg;
+    --to: 34deg;
     --reach: 330px;
 
-    left: 44%;
+    left: 48%;
     top: 76%;
+  }
+
+  .poster--yawn > * {
+    --u: min(100cqh / 860, 100cqw / 689);
   }
 
   .bed {
     left: 50%;
-    top: 24cqh;
+    top: max(24cqh, 100cqh - 722 * var(--u));
   }
 
-  .poster--yawn {
-    --u: calc(100cqh / 860);
-  }
-
-  .poster--last {
-    --u: calc(100cqh / 760);
+  .poster--last > * {
+    --u: min(100cqh / 760, 100cqw / 608);
   }
 
   .track-finish {
@@ -306,5 +359,31 @@
   .track-name {
     right: calc(24 * var(--u));
     font-size: calc(188 * var(--u));
+  }
+}
+
+/* =====================================================================
+   Under 900px: the note in one column
+   ===================================================================== */
+
+@media (max-width: 899px) {
+  .concepts {
+    margin-top: 12svh;
+  }
+
+  .concept-note {
+    display: block;
+    padding-block: 18px 22px;
+  }
+
+  .concept-text {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 899px) and (orientation: portrait) {
+  .work:not(.is-live) .poster {
+    height: auto;
+    aspect-ratio: 4 / 5;
   }
 }
