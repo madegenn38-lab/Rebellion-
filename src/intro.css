@@ -9,12 +9,6 @@
    underneath is laid out and painted the whole time and is never clipped.
    ===================================================================== */
 
-:root {
-  /* Slow to leave, quick through the middle, long soft landing.
-     Same curve as the "intro" ease in intro.js. */
-  --intro-ease: cubic-bezier(0.6, 0, 0, 1);
-}
-
 html.is-loading {
   overflow: hidden;
 }
@@ -70,7 +64,7 @@ html.intro-play .intro {
   overflow: hidden;
   border-radius: 8px;
   /* Starts on first paint, so the screen is never empty while things load. */
-  animation: intro-tile-in 0.6s var(--intro-ease) both;
+  animation: intro-tile-in 0.6s var(--ease) both;
 }
 
 /* One outline round the whole logo, the same red as the tile. */
@@ -114,7 +108,7 @@ html.intro-open .intro-frame {
   line-height: 1;
   color: var(--paper);
   translate: 0 -0.02em;
-  animation: intro-letter-in 0.6s var(--intro-ease) both;
+  animation: intro-letter-in 0.6s var(--ease) both;
 }
 
 .intro-word {

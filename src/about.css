@@ -1,0 +1,343 @@
+/* =====================================================================
+   About: the statement, then "Agency services" with its records.
+   No dividers and no background of their own: one page, one long scroll.
+   ===================================================================== */
+
+/* --- 1. The statement --- */
+
+.about {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+  padding: 26svh var(--pad) 34svh;
+}
+
+.about-name,
+.about-text {
+  margin: 0;
+  font-family: var(--font-logo);
+  font-weight: 560;
+  font-size: clamp(25px, 2.7vw, 54px);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+.about-name {
+  grid-column: 1 / 5;
+  letter-spacing: -0.045em; /* as in the wordmark */
+}
+
+.about-text {
+  grid-column: 6 / 12;
+  text-wrap: pretty;
+}
+
+/* Reveal masks: room for descenders; the margin cancels it out. */
+.about .line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* --- 2. Agency services ---
+   As written here: a plain list beside a plain column of records, everything
+   open. That's what you get without JS or with reduced motion.
+   about.js adds .is-live, which turns it into the held, scroll-driven version. */
+
+.services-stage {
+  --sleeve: min(50svh, 32vw - 32px, 580px); /* 50svh: the whole pile fits the screen */
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+  align-items: start;
+  padding: 14svh var(--pad);
+}
+
+.services-copy {
+  position: sticky;
+  top: 14svh;
+  grid-column: 1 / 7;
+}
+
+.services-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(35px, min(4.6vw, 9svh), 88px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.services-list {
+  margin: clamp(26px, 5.5svh, 60px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service + .service {
+  margin-top: clamp(8px, 1.6svh, 16px);
+}
+
+.service-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(22px, min(2.4vw, 4.8svh), 44px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.service-drop p {
+  max-width: 25em;
+  margin: 0;
+  padding: 0.6em 0 0.9em;
+  font-family: var(--font-logo);
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.42;
+  color: rgba(var(--fg-rgb), 0.78);
+}
+
+/* --- 3. The records --- */
+
+.records {
+  grid-column: 7 / -1;
+  justify-self: end;
+  width: var(--sleeve);
+}
+
+.record {
+  --wax: #131315;
+  --label: var(--paper);
+  --label-ink: var(--ink);
+
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.record + .record {
+  margin-top: 12%;
+}
+
+.sleeve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  box-shadow:
+    0 34px 60px -24px rgba(var(--ink-rgb), 0.42),
+    0 8px 22px -8px rgba(var(--ink-rgb), 0.3);
+}
+
+/* The record sits behind its sleeve and comes out to the left. */
+.vinyl {
+  position: absolute;
+  inset: 2.5%;
+  border-radius: 50%;
+  box-shadow: 0 22px 40px -16px rgba(var(--ink-rgb), 0.5);
+  transform: translateX(-60%);
+}
+
+.vinyl-roll,
+.vinyl-disc,
+.vinyl-sheen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.vinyl-disc {
+  background:
+    /* gaps between the tracks, and the raised rim */
+    radial-gradient(
+      circle closest-side,
+      transparent 53.4%,
+      rgba(0, 0, 0, 0.4) 54% 54.6%,
+      transparent 55.2% 68.4%,
+      rgba(0, 0, 0, 0.4) 69% 69.6%,
+      transparent 70.2% 82.4%,
+      rgba(0, 0, 0, 0.4) 83% 83.6%,
+      transparent 84.2% 96%,
+      rgba(255, 255, 255, 0.13) 97.6%,
+      transparent 99%
+    ),
+    /* grooves */
+    repeating-radial-gradient(
+      circle closest-side,
+      rgba(255, 255, 255, 0.05) 0 0.5%,
+      rgba(0, 0, 0, 0.14) 0.9% 1.4%
+    ),
+    var(--wax);
+}
+
+.vinyl-label {
+  fill: var(--label);
+}
+
+.vinyl-ring {
+  fill: none;
+  stroke: var(--label-ink);
+  stroke-opacity: 0.28;
+}
+
+.vinyl-text,
+.vinyl-mark {
+  fill: var(--label-ink);
+}
+
+.vinyl-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.vinyl-mark {
+  font-family: var(--font-logo);
+  font-weight: 560;
+  font-size: 30px;
+  text-anchor: middle;
+}
+
+.vinyl-hole {
+  fill: var(--bg);
+}
+
+/* Light doesn't turn with the record, so the sheen is its own still layer. */
+.vinyl-sheen {
+  background: conic-gradient(
+    transparent 5%,
+    rgba(255, 255, 255, 0.05) 12%,
+    transparent 19% 26%,
+    rgba(255, 255, 255, 0.2) 33%,
+    transparent 40% 55%,
+    rgba(255, 255, 255, 0.06) 62%,
+    transparent 69% 76%,
+    rgba(255, 255, 255, 0.26) 83%,
+    transparent 90%
+  );
+  -webkit-mask: radial-gradient(circle closest-side, transparent 38%, #000 38.6%);
+  mask: radial-gradient(circle closest-side, transparent 38%, #000 38.6%);
+}
+
+/* --- 4. Live: the section holds the screen while the records change --- */
+
+.services.is-live {
+  height: calc(100svh + var(--steps) * 50svh); /* --steps = number of services */
+}
+
+.is-live .services-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-block: 0;
+  overflow: clip;
+}
+
+.is-live .services-copy {
+  position: static;
+  padding-top: 14svh;
+}
+
+.is-live .records {
+  position: absolute;
+  top: 14svh;
+  right: var(--pad);
+  height: var(--sleeve);
+}
+
+.is-live .record {
+  position: absolute;
+  inset: 0;
+  z-index: calc(10 - var(--i)); /* first in the pile = on top */
+  margin: 0;
+  will-change: transform;
+}
+
+.is-live .vinyl,
+.is-live .vinyl-roll {
+  will-change: transform;
+}
+
+.is-live .vinyl-disc {
+  animation: record-spin 9s linear infinite reverse paused;
+}
+
+.is-live .is-playing .vinyl-disc {
+  animation-play-state: running;
+}
+
+@keyframes record-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.is-live .service-name {
+  color: rgba(var(--fg-rgb), 0.45);
+  transition: color 0.4s ease;
+}
+
+.is-live .is-active .service-name {
+  color: var(--fg);
+}
+
+/* The write-up is held at the bottom of its box, so as the box opens it
+   slides down out of the service's name. */
+.is-live .service-drop {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+
+.is-live .is-active .service-drop {
+  grid-template-rows: 1fr;
+}
+
+.is-live .service-drop > div {
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* =====================================================================
+   Under 900px: the words on top, the records below
+   ===================================================================== */
+
+@media (max-width: 899px) {
+  .about {
+    display: block;
+    padding-block: 16svh 26svh;
+  }
+
+  .about-text {
+    margin-top: 18px;
+  }
+
+  .services-stage {
+    --sleeve: min(58vw, 38svh);
+  }
+
+  .services-copy {
+    position: static;
+    grid-column: 1 / -1;
+  }
+
+  .records {
+    grid-column: 1 / -1;
+    margin-top: 48px;
+  }
+
+  .is-live .services-copy {
+    padding-top: 9svh;
+  }
+
+  .is-live .records {
+    top: auto;
+    bottom: clamp(80px, 26svh - 72px, 280px);
+    margin: 0;
+  }
+}

@@ -5,7 +5,7 @@
 // Geometry lives in CSS (src/hero.css, .ring-stage custom properties):
 //   --lean  the 45° lean,  --tile  tile size = tread width,  --gap  space between tiles,
 //   --count  number of tiles (radius is derived so the gaps stay even).
-// This file only animates --spin (one tween) and, every tick, dims and blurs
+// This file only animates --spin (one tween) and, every frame, dims and blurs
 // the tiles as they roll round the back.
 
 import { gsap } from "gsap";
@@ -39,7 +39,7 @@ export function initRing(el, { autoplay = true } = {}) {
     count = parseInt(getComputedStyle(el).getPropertyValue("--count"), 10) || tiles.length;
   }
 
-  // ---- every tick: tiles fade and blur as they roll away from you ----
+  // ---- every frame: tiles fade and blur as they roll away from you ----
   // A tile at angle θ round the axle is cos θ towards you: 1 at the front, -1 at the back.
   function updateDepth() {
     const step = 360 / count;
@@ -61,8 +61,21 @@ export function initRing(el, { autoplay = true } = {}) {
         ease: "none",
         repeat: -1,
         paused: !autoplay,
-        onUpdate: () => el.style.setProperty("--spin", `${spin.deg}deg`),
+        onUpdate() {
+          el.style.setProperty("--spin", `${spin.deg}deg`);
+          updateDepth();
+        },
       });
+
+  // ---- turn only while the hero is on screen, so the sections below scroll freely ----
+  let started = autoplay;
+  let onScreen = true;
+  const sync = () => tween?.paused(!(started && onScreen));
+  const watcher = new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    sync();
+  });
+  watcher.observe(el);
 
   // ---- hover: slow to a quarter speed, then back ----
   const slow = () => tween && gsap.to(tween, { timeScale: HOVER_TIMESCALE, duration: 0.6 });
@@ -79,14 +92,13 @@ export function initRing(el, { autoplay = true } = {}) {
 
   readGeometry();
   updateDepth();
-  if (tween) gsap.ticker.add(updateDepth);
   if (import.meta.env.DEV) window.__rbRing = tween; // for layout checks
 
   current = {
     tween,
     cleanup() {
       tween?.kill();
-      gsap.ticker.remove(updateDepth);
+      watcher.disconnect();
       el.removeEventListener("pointerenter", slow);
       el.removeEventListener("pointerleave", resume);
       small.removeEventListener("change", onBreakpoint);
@@ -97,7 +109,10 @@ export function initRing(el, { autoplay = true } = {}) {
 
   return {
     tween,
-    play: () => tween?.play(),
+    play() {
+      started = true;
+      sync();
+    },
   };
 }
 

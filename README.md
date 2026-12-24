@@ -18,6 +18,9 @@ npm run build    # production build in dist/
 - **Hero**: "Rebel against norms." headline, subline, and a leaning tyre of project tiles that rolls
   slowly towards you (`src/ring.js`, geometry in `src/hero.css` under `.ring-stage`).
   Works without JS (static tyre).
+- **About** (`src/about.js`, `src/about.css`): a short statement, then "Agency services", which holds
+  the screen while the records change, one per service. To add a service, add a `.service` and a
+  `.record` in `index.html` and its sleeve art in `assets/records/`; the scroll length adjusts itself.
 - **Fonts**: self-hosted in `assets/fonts/`, declared in `src/fonts.css`.
 - Stack: Vite, vanilla JS, GSAP 3 (SplitText, CustomEase), Lenis.
 

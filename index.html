@@ -42,6 +42,7 @@
 
     <link rel="stylesheet" href="./src/fonts.css" />
     <link rel="stylesheet" href="./src/hero.css" />
+    <link rel="stylesheet" href="./src/about.css" />
     <link rel="stylesheet" href="./src/intro.css" />
   </head>
 
@@ -110,6 +111,97 @@
 
 
         <p class="hero-scroll">Scroll ↓</p>
+      </section>
+
+      <!-- About. No divider before or after: the page just keeps going. -->
+      <section class="about" aria-label="About Rebellious">
+        <p class="about-name">Rebellious</p>
+        <p class="about-text">
+          Most brands are drowning in good ideas. We find the one worth fighting for, then build the
+          launch, the process and the campaigns to carry it.
+        </p>
+      </section>
+
+      <!-- Agency services: holds the screen while the records change, one per service.
+           To add a service, add a .service here and a .record in the same place in the pile. -->
+      <section class="services" aria-labelledby="services-title">
+        <div class="services-stage">
+          <div class="services-copy">
+            <h2 class="services-title" id="services-title">Agency services</h2>
+            <ul class="services-list" role="list">
+              <li class="service">
+                <h3 class="service-name">Launch strategy</h3>
+                <div class="service-drop">
+                  <div><p>Who it’s for, what you say first and where you say it. We plan the whole run-up, so launch day isn’t a guess.</p></div>
+                </div>
+              </li>
+              <li class="service">
+                <h3 class="service-name">Process design</h3>
+                <div class="service-drop">
+                  <div><p>How your team works shows up in what it makes. We find what slows you down, cut it, and leave you with a process people will use.</p></div>
+                </div>
+              </li>
+              <li class="service">
+                <h3 class="service-name">Campaigns</h3>
+                <div class="service-drop">
+                  <div><p>One idea, pushed everywhere your audience already is. We write it, make it, and keep it running until it sticks.</p></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Decorative: each service is a record in its sleeve. Art: assets/records/ -->
+          <div class="records" aria-hidden="true">
+              <svg width="0" height="0" style="position: absolute">
+                <path id="label-path" d="M146 200a54 54 0 1 1 108 0a54 54 0 1 1-108 0" fill="none" />
+              </svg>
+              <div class="record">
+                <div class="vinyl">
+                  <div class="vinyl-roll">
+                    <svg class="vinyl-disc" viewBox="0 0 400 400">
+                      <circle class="vinyl-label" cx="200" cy="200" r="75" />
+                      <circle class="vinyl-ring" cx="200" cy="200" r="42" />
+                      <text class="vinyl-text"><textPath href="#label-path" textLength="334">REBELLIOUS · LAUNCH STRATEGY · SIDE A ·</textPath></text>
+                      <text class="vinyl-mark" x="200" y="186">R</text>
+                      <circle class="vinyl-hole" cx="200" cy="200" r="5" />
+                    </svg>
+                  </div>
+                  <span class="vinyl-sheen"></span>
+                </div>
+                <img class="sleeve" src="./assets/records/launch-strategy.jpg" alt="" width="900" height="900" loading="lazy" decoding="sync" />
+              </div>
+              <div class="record" style="--wax: #d9301a; --label: var(--ink); --label-ink: var(--paper)">
+                <div class="vinyl">
+                  <div class="vinyl-roll">
+                    <svg class="vinyl-disc" viewBox="0 0 400 400">
+                      <circle class="vinyl-label" cx="200" cy="200" r="75" />
+                      <circle class="vinyl-ring" cx="200" cy="200" r="42" />
+                      <text class="vinyl-text"><textPath href="#label-path" textLength="334">REBELLIOUS · PROCESS DESIGN · SIDE A ·</textPath></text>
+                      <text class="vinyl-mark" x="200" y="186">R</text>
+                      <circle class="vinyl-hole" cx="200" cy="200" r="5" />
+                    </svg>
+                  </div>
+                  <span class="vinyl-sheen"></span>
+                </div>
+                <img class="sleeve" src="./assets/records/process-design.jpg" alt="" width="900" height="900" loading="lazy" decoding="sync" />
+              </div>
+              <div class="record" style="--label: var(--riot); --label-ink: var(--paper)">
+                <div class="vinyl">
+                  <div class="vinyl-roll">
+                    <svg class="vinyl-disc" viewBox="0 0 400 400">
+                      <circle class="vinyl-label" cx="200" cy="200" r="75" />
+                      <circle class="vinyl-ring" cx="200" cy="200" r="42" />
+                      <text class="vinyl-text"><textPath href="#label-path" textLength="334">REBELLIOUS · CAMPAIGNS · SIDE A ·</textPath></text>
+                      <text class="vinyl-mark" x="200" y="186">R</text>
+                      <circle class="vinyl-hole" cx="200" cy="200" r="5" />
+                    </svg>
+                  </div>
+                  <span class="vinyl-sheen"></span>
+                </div>
+                <img class="sleeve" src="./assets/records/campaigns.jpg" alt="" width="900" height="900" loading="lazy" decoding="sync" />
+              </div>
+          </div>
+        </div>
       </section>
     </main>
 

@@ -18,6 +18,9 @@
   --font-logo: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-headline: "Roboto Mono", ui-monospace, "Courier New", monospace;
 
+  /* The house curve: slow to leave, quick through the middle, long soft landing. */
+  --ease: cubic-bezier(0.6, 0, 0, 1);
+
   --pad: 40px;
 }
 
@@ -40,9 +43,25 @@ body {
   color: var(--fg);
 }
 
-html.intro-play,
-html.intro-play body {
+/* The scrollbar's space is always kept, so the page doesn't jump sideways when
+   the intro hands over and the scrollbar appears. It's as dark as the loader
+   until the window reaches the edge of the screen. */
+html {
+  scrollbar-gutter: stable;
+}
+
+html.intro-play:not(.intro-landed),
+html.intro-play:not(.intro-landed) body {
   background: var(--ink);
+}
+
+/* One sheet for the whole page: the background and its very faint film grain
+   (5%) run unbroken under every section, so there are no edges between them. */
+#main {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      0 0 / 180px 180px,
+    var(--bg);
 }
 
 body {
@@ -92,21 +111,9 @@ html.lenis body {
   height: 100svh;
   min-height: 640px;
   padding: 0 var(--pad) 36px;
-  overflow: hidden;
-  background: var(--bg);
+  overflow: hidden; /* old browsers */
+  overflow: clip visible; /* cut at the sides only: the tyre rolls on into the next section */
   color: var(--fg);
-}
-
-/* Very faint film grain (SVG noise, 6%) */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
 }
 
 /* --- 1. Nav --- */

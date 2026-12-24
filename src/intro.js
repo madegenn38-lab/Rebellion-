@@ -11,7 +11,7 @@ import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(CustomEase, SplitText);
 
-// Same curve as --intro-ease in intro.css.
+// Same curve as --ease in hero.css.
 CustomEase.create("intro", "0.6, 0, 0, 1");
 
 const MAX_WAIT = 2.5; // seconds after page start; then play with whatever has loaded
@@ -133,7 +133,7 @@ export function playIntro({ ring, onComplete } = {}) {
     introWindow.remove();
     title?.revert(); // back to the plain headline: no masks left behind
     gsap.set([...navItems, sub, scrollCue], { clearProps: "all" });
-    html.classList.remove("intro-play", "intro-open", "is-loading");
+    html.classList.remove("intro-play", "intro-open", "intro-landed", "is-loading");
     html.classList.add("intro-done");
     main.setAttribute("aria-busy", "false");
     onComplete?.();
@@ -198,6 +198,9 @@ export function playIntro({ ring, onComplete } = {}) {
       { opacity: 1, duration: 0.5, ease: "power2.out" },
       OPEN + 0.65,
     );
+
+    // ---- 2.15  the window reaches the edge of the screen; the scrollbar's strip goes light too ----
+    tl.call(() => html.classList.add("intro-landed"), null, OPEN + 0.85);
 
     // ---- 2.50  clean up and hand over to the page ----
     tl.call(finish, null, OPEN + OPEN_FOR);
