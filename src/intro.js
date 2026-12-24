@@ -245,8 +245,8 @@ export function playIntro({ ring, onComplete } = {}) {
     );
     tl.fromTo(
       factsRule,
-      { borderTopColor: "rgba(242, 240, 235, 0)" },
-      { borderTopColor: "rgba(242, 240, 235, 0.25)", duration: 0.45, ease: "none" },
+      { borderTopColor: "rgba(17, 17, 17, 0)" },
+      { borderTopColor: "rgba(17, 17, 17, 0.2)", duration: 0.45, ease: "none" },
       3.55,
     );
     tl.fromTo(scrollCue, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 3.55);

@@ -130,6 +130,11 @@ html.intro-play .intro.is-open {
   overflow: visible;
 }
 
+/* The window opens onto the light hero, so the centred wordmark turns ink. */
+.intro.is-open .intro-word-text {
+  color: var(--fg);
+}
+
 @keyframes intro-icon-in {
   from {
     opacity: 0;

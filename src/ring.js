@@ -80,6 +80,7 @@ export function initRing(el, { autoplay = true } = {}) {
   readGeometry();
   updateDepth();
   if (tween) gsap.ticker.add(updateDepth);
+  if (import.meta.env.DEV) window.__rbRing = tween; // for layout checks
 
   current = {
     tween,
