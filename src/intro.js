@@ -54,7 +54,7 @@ export function playIntro({ ring, onComplete } = {}) {
   const word = $(".intro-word");
   const wordText = $(".intro-word-text");
   const hero = $(".hero");
-  const navItems = [$(".nav-logo"), $(".nav-hire"), $(".menu-btn")];
+  const navItems = [$(".nav-logo"), $(".nav-tagline"), $(".nav-hire"), $(".menu-btn")];
   const sub = $(".hero-sub");
   const ringWrap = $(".ring-wrap");
   const scrollCue = $(".hero-scroll");
@@ -194,11 +194,11 @@ export function playIntro({ ring, onComplete } = {}) {
     // ---- 3.00–3.40  centred intro wordmark leaves (part of the intro itself) ----
     tl.to(wordText, { opacity: 0, y: -8, duration: 0.4, ease: "power2.inOut" }, 3.0);
 
-    // ---- 3.00–3.40  nav: wordmark, "Hire us", menu ----
+    // ---- 3.00–3.40  nav: wordmark, tagline, "Hire us", menu ----
     tl.fromTo(
       navItems,
       { opacity: 0, y: -10 },
-      { opacity: 1, y: 0, duration: 0.28, stagger: 0.06, ease: "power3.out" },
+      { opacity: 1, y: 0, duration: 0.4 - 0.06 * (navItems.length - 1), stagger: 0.06, ease: "power3.out" },
       3.0,
     );
 

@@ -122,8 +122,36 @@ html.lenis body {
   padding: 24px 0;
 }
 
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
 .nav-logo {
   display: inline-flex;
+  flex: none;
+}
+
+/* Quiet aside next to the wordmark: thin, small, muted, never competing. */
+.nav-tagline {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 1px solid rgba(var(--fg-rgb), 0.18);
+  font-family: var(--font-logo);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  color: rgba(var(--fg-rgb), 0.55);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .nav-tagline {
+    display: none;
+  }
 }
 
 .nav-logo img {
