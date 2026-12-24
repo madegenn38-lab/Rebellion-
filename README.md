@@ -18,6 +18,8 @@ npm run build    # production build in dist/
 - **Hero**: "Rebel against norms." headline, subline, and a leaning tyre of project tiles that rolls
   slowly towards you (`src/ring.js`, geometry in `src/hero.css` under `.ring-stage`).
   Works without JS (static tyre).
+- **Section openers** (`src/lead.js`): the statement at the top of each section rises into view, and does it
+  again every time you go back above it and scroll down.
 - **About** (`src/about.js`, `src/about.css`): a short statement, then "Agency services", which holds
   the screen while the records change, one per service. To add a service, add a `.service` and a
   `.record` in `index.html` and its sleeve art in `assets/records/`; the scroll length adjusts itself.
@@ -29,6 +31,12 @@ npm run build    # production build in dist/
   pushes it back. A cup's shadow lands on the name, a bank card is tucked into bed, the last runner
   finishes. Words are in `index.html`; the scenes are drawn in code, except the bed, which is
   two pictures in `assets/concepts/` (source in `art/yawn-bed.html`).
+- **FAQs** (`src/faq.js`, `src/faq.css`): open a question and its "?" straightens into a "!". To add one, copy
+  an `.ask` in `index.html`.
+- **Get in our circle** (`src/circle.js`, `src/circle.css`): the hero's tyre rolls in one tile short; send your
+  email and your tile fills the gap. **It isn't connected yet, so nothing is saved.** To collect addresses, put
+  your newsletter or form service's address in the form's `action` in `index.html`. Until then it plays along on
+  your own machine, and the live site says sign-ups aren't open yet. Its pictures are in `assets/circle/`.
 - **Fonts**: self-hosted in `assets/fonts/`, declared in `src/fonts.css`.
 - Stack: Vite, vanilla JS, GSAP 3 (SplitText, CustomEase, ScrollTrigger), Lenis.
 

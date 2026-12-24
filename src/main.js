@@ -1,7 +1,10 @@
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { initAbout } from "./about.js";
+import { initCircle } from "./circle.js";
+import { initFaq } from "./faq.js";
 import { playIntro } from "./intro.js";
+import { initLeads } from "./lead.js";
 import { initNorms } from "./norms.js";
 import { initRing } from "./ring.js";
 import { initWork } from "./work.js";
@@ -18,9 +21,7 @@ lenis?.on("scroll", ScrollTrigger.update);
 // it turns straight away. Under reduced motion it never turns (handled in ring.js).
 const ring = initRing(document.querySelector(".ring-stage"), { autoplay: !introPlays });
 
-initAbout({ still: reduceMotion });
-initNorms({ still: reduceMotion });
-initWork({ still: reduceMotion });
+for (const init of [initLeads, initAbout, initNorms, initWork, initFaq, initCircle]) init({ still: reduceMotion, lenis });
 
 if (introPlays) {
   // Lenis stays stopped until the intro hands over.

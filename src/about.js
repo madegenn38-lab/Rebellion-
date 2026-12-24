@@ -1,6 +1,5 @@
-// About: the statement rises into view (as does the one that opens each later
-// section), then "Agency services" holds the screen while the records change,
-// one per service, as you scroll.
+// Agency services: holds the screen while the records change, one per service, as
+// you scroll. (The statement before it is in lead.js.)
 //
 // The holding itself is plain CSS (position: sticky in about.css), so nothing
 // ever fights the scroll. This file turns scroll distance into one number,
@@ -9,9 +8,8 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const HOLD = 0.4; // steps of scroll before the first record leaves (the last one gets the other 0.6)
 const PILE = 34; // each waiting sleeve sits this far below the one above it, % of its size
@@ -27,40 +25,7 @@ const through = (t, a, b) => smooth(clamp01((t - a) / (b - a)));
 /** @param {{ still?: boolean }} options  still: reduced motion, leave everything laid out as it is */
 export function initAbout({ still = false } = {}) {
   if (still) return;
-  gsap.utils.toArray(".lead").forEach(revealLead);
-  runServices();
-}
 
-function revealLead(lead) {
-  const texts = [...lead.children];
-  gsap.set(texts, { autoAlpha: 0 });
-
-  ScrollTrigger.create({
-    trigger: lead,
-    start: "top 84%",
-    once: true,
-    onEnter() {
-      // SplitText cuts a line at every <br>, even one that's hidden on small screens.
-      const html = texts.map((text) => text.innerHTML);
-      lead.querySelectorAll("br").forEach((br) => br.getClientRects().length || br.remove());
-
-      const split = SplitText.create(texts, { type: "lines", mask: "lines", linesClass: "line" });
-      gsap.set(texts, { autoAlpha: 1 });
-      gsap.from(split.lines, {
-        yPercent: 115,
-        duration: 1,
-        stagger: 0.09,
-        ease: "power3.out",
-        onComplete() {
-          split.revert();
-          texts.forEach((text, i) => (text.innerHTML = html[i]));
-        },
-      });
-    },
-  });
-}
-
-function runServices() {
   const section = document.querySelector(".services");
   const pile = section.querySelector(".records");
   const services = gsap.utils.toArray(".service", section);

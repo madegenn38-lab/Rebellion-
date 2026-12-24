@@ -1,0 +1,155 @@
+/* =====================================================================
+   FAQs. Big questions; the answer drops down in the right-hand column, where
+   every section's text sits. As written here every answer is open: that's what
+   you get without JS. faq.js closes them and draws the question marks.
+   ===================================================================== */
+
+.faq {
+  padding: 16svh 0 30svh;
+  color: var(--fg);
+  transition: color 0.8s ease;
+}
+
+.faq-list {
+  margin: 16svh 0 0;
+  padding: 0 var(--pad);
+  list-style: none;
+}
+
+.ask-q {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(27px, 3.4vw, 72px);
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.ask-q button {
+  display: block;
+  width: 100%;
+  padding: 0.38em 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* The last word and its question mark stay on the same line. */
+.ask-end {
+  white-space: nowrap;
+}
+
+.mark {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+/* 1 unit = 1/1000 of the font size. The top offset puts the drawing's baseline on the text's. */
+.mark svg {
+  position: absolute;
+  left: 0;
+  top: -0.0615em;
+  width: 0.6em;
+  height: 1em;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.mark path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+
+.ask-a {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+.ask-a > div {
+  grid-column: 6 / 12;
+}
+
+.ask-a p {
+  max-width: 26em;
+  margin: 0;
+  padding: 0.3em 0 1.6em;
+  font-family: var(--font-logo);
+  font-size: clamp(17px, 1.5vw, 28px);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* --- Live: one answer open at a time --- */
+
+.faq.is-live .mark {
+  -webkit-text-fill-color: transparent; /* the typed "?" stays, for screen readers and copying */
+}
+
+/* Red is our side of the conversation, as in the norms. */
+.faq .is-open .mark {
+  color: var(--riot);
+}
+
+/* The questions rise out of their own line, one after the other. */
+.faq.is-live .ask-q {
+  overflow: hidden;
+}
+
+.faq.is-live .ask-q button {
+  translate: 0 102%;
+  visibility: hidden;
+}
+
+.faq.is-live .is-in .ask-q button {
+  translate: none;
+  visibility: visible;
+  transition: translate 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 80ms);
+}
+
+/* As in the services: the answer is held at the bottom of its box, so it slides out of the question. */
+.faq.is-live .ask-a {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.6s var(--ease),
+    visibility 0s 0.6s;
+}
+
+.faq.is-live .is-open .ask-a {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+
+.faq.is-live .ask-a > div {
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 899px) {
+  .faq-list {
+    margin-top: 10svh;
+  }
+
+  .ask-a > div {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq.is-live .ask-q button,
+  .faq.is-live .ask-a,
+  .faq.is-live .is-open .ask-a {
+    transition: none;
+  }
+}

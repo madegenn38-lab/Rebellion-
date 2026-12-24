@@ -45,6 +45,8 @@
     <link rel="stylesheet" href="./src/about.css" />
     <link rel="stylesheet" href="./src/norms.css" />
     <link rel="stylesheet" href="./src/work.css" />
+    <link rel="stylesheet" href="./src/faq.css" />
+    <link rel="stylesheet" href="./src/circle.css" />
     <link rel="stylesheet" href="./src/intro.css" />
   </head>
 
@@ -317,6 +319,98 @@
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- FAQs. To add one, copy an .ask and give its answer a new id. The question mark goes in .mark. -->
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="lead">
+          <h2 class="lead-name" id="faq-title">FAQs</h2>
+          <p class="lead-text">Ask away. <br />We’ll give it to you straight.</p>
+        </div>
+        <ul class="faq-list" role="list">
+          <li class="ask">
+            <h3 class="ask-q"><button type="button" aria-expanded="true" aria-controls="ask-1">What do you actually <span class="ask-end">do<span class="mark">?</span></span></button></h3>
+            <div class="ask-a" id="ask-1"><div><p>Launch strategy, process design and campaigns. Take one or take all three. Either way, it starts with the one idea worth fighting for.</p></div></div>
+          </li>
+          <li class="ask">
+            <h3 class="ask-q"><button type="button" aria-expanded="true" aria-controls="ask-2">Are the concept projects <span class="ask-end">real<span class="mark">?</span></span></button></h3>
+            <div class="ask-a" id="ask-2"><div><p>The brands aren’t. We made them up to show you how we think. The problems are, and you probably have one of them.</p></div></div>
+          </li>
+          <li class="ask">
+            <h3 class="ask-q"><button type="button" aria-expanded="true" aria-controls="ask-3">Do you use <span class="ask-end">AI<span class="mark">?</span></span></button></h3>
+            <div class="ask-a" id="ask-3"><div><p>Yes, for the busywork. The ideas still come from people who argue about them.</p></div></div>
+          </li>
+          <li class="ask">
+            <h3 class="ask-q"><button type="button" aria-expanded="true" aria-controls="ask-4">Won’t this feel <span class="ask-end">risky<span class="mark">?</span></span></button></h3>
+            <div class="ask-a" id="ask-4"><div><p>A little. So does everything people remember.</p></div></div>
+          </li>
+          <li class="ask">
+            <h3 class="ask-q"><button type="button" aria-expanded="true" aria-controls="ask-5">What if we hate the <span class="ask-end">idea<span class="mark">?</span></span></button></h3>
+            <div class="ask-a" id="ask-5"><div><p>Good. Nobody argues about a boring one. Tell us why, and we’ll go again.</p></div></div>
+          </li>
+          <li class="ask">
+            <h3 class="ask-q"><button type="button" aria-expanded="true" aria-controls="ask-6">What does it <span class="ask-end">cost<span class="mark">?</span></span></button></h3>
+            <div class="ask-a" id="ask-6"><div><p>That depends on the problem. Tell us yours and you’ll get a straight number before any work starts.</p></div></div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Get in our circle. The form isn't connected to anything yet: put your newsletter or form
+           service's address in its action (e.g. action="https://formspree.io/f/your-id") and it works. -->
+      <section class="circle" aria-labelledby="circle-title">
+        <div class="circle-stage">
+          <div class="wheel-light" aria-hidden="true"></div>
+
+          <div class="circle-copy">
+            <h2 class="circle-title" id="circle-title">Get in <br />our circle<i>.</i></h2>
+            <form
+              class="circle-form"
+              method="post"
+              data-wrong="Nice try. We need a real email."
+              data-failed="That didn’t go through. Try again in a minute."
+              data-closed="Sign-ups aren’t open yet. Come back soon."
+            >
+              <label class="visually-hidden" for="circle-email">Your email</label>
+              <input id="circle-email" name="email" type="email" required placeholder="Your email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="circle-note" />
+              <button name="enter" type="submit" aria-label="Get in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8" /></svg></button>
+            </form>
+            <p class="circle-note" id="circle-note" role="status">The odd idea in your inbox. Leave whenever you like.</p>
+          </div>
+
+          <!-- What it says once you're in -->
+          <div class="circle-done" role="status" tabindex="-1">
+            <div hidden>
+              <p class="circle-title"><span>You’re in<i>.</i></span></p>
+              <p class="circle-sub"><span>The next odd idea is yours.</span></p>
+            </div>
+          </div>
+
+          <!-- Decorative: the hero's tyre from the side. --i is a tile's place, clockwise from the gap. -->
+          <div class="wheel-ring" aria-hidden="true">
+            <img class="wheel-tile" style="--i: 1" src="./assets/work/tile-02.jpg" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 2" src="./assets/work/tile-04.jpg" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 3" src="./assets/circle/pm.webp" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 4" src="./assets/work/tile-03.jpg" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 5" src="./assets/circle/campaigns.webp" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 6" src="./assets/work/tile-06.jpg" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 7" src="./assets/circle/yawn.webp" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 8" src="./assets/circle/process-design.webp" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 9" src="./assets/work/tile-05.jpg" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 10" src="./assets/circle/launch-strategy.webp" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 11" src="./assets/work/tile-02.jpg" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 12" src="./assets/work/tile-04.jpg" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 13" src="./assets/circle/campaigns.webp" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 14" src="./assets/work/tile-05.jpg" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <img class="wheel-tile" style="--i: 15" src="./assets/circle/yawn.webp" alt="" width="256" height="256" loading="lazy" decoding="sync" />
+            <span class="wheel-gap">you</span>
+            <span class="wheel-you"></span>
+          </div>
+
+          <footer class="foot">
+            <p>© 2026 Rebellious</p>
+            <a href="#main">Back to top ↑</a>
+          </footer>
         </div>
       </section>
     </main>
