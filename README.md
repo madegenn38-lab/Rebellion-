@@ -24,5 +24,5 @@ npm run build    # production build in dist/
 Copy in `[brackets]` is placeholder. `assets/work/tile-0*.jpg` are placeholder project images; the
 logo SVGs in `assets/logo/` are outlined from Instrument Sans (wght 560).
 
-The intro plays once per browser session (`sessionStorage` key `rb_intro_seen`). To replay it,
-open a new tab or clear that key.
+The intro plays on every load and refresh. Any click or key fast-forwards it. People who ask for
+reduced motion get a short fade instead.

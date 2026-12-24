@@ -18,7 +18,7 @@ if (introPlays) {
   lenis?.stop();
   playIntro({ ring, onComplete: () => lenis?.start() });
 } else {
-  // Skipped (seen this session) or reduced motion: the CSS fade already ran.
+  // Reduced motion: the CSS fade already ran.
   document.querySelector(".intro")?.remove();
   document.querySelector(".intro-window")?.remove();
   document.getElementById("main")?.setAttribute("aria-busy", "false");

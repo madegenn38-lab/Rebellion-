@@ -14,7 +14,6 @@ gsap.registerPlugin(CustomEase, SplitText);
 // Same curve as --intro-ease in intro.css.
 CustomEase.create("intro", "0.6, 0, 0, 1");
 
-const SESSION_KEY = "rb_intro_seen";
 const MAX_WAIT = 2.5; // seconds after page start; then play with whatever has loaded
 const OPEN = 1.3; // when the window starts to open
 const OPEN_FOR = 1.2; // how long it takes
@@ -137,11 +136,6 @@ export function playIntro({ ring, onComplete } = {}) {
     html.classList.remove("intro-play", "intro-open", "is-loading");
     html.classList.add("intro-done");
     main.setAttribute("aria-busy", "false");
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* private mode: the intro just plays again next time */
-    }
     onComplete?.();
   }
 

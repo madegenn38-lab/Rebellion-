@@ -14,25 +14,21 @@
     <!--
       Decide before first paint which opening runs. Without JS none of these
       classes exist, so the hero shows as-is: no loader.
-        intro-play    full intro (first visit this session)
-        intro-skip    seen this session: 0.4s fade to the end state
+        intro-play    full intro, on every load and refresh
+        intro-skip    only if the intro script fails: 0.4s fade to the page
         intro-reduced prefers-reduced-motion: 0.3s fade, nothing else
     -->
     <script>
       (function () {
         var html = document.documentElement;
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var seen = false;
-        try {
-          seen = sessionStorage.getItem("rb_intro_seen") === "1";
-        } catch (e) {}
         html.classList.add("js");
         if (reduce) {
           html.classList.add("intro-reduced");
-        } else if (seen) {
-          html.classList.add("intro-skip");
         } else {
           html.classList.add("intro-play", "is-loading");
+          // A refresh starts at the top, so the window always opens on the hero.
+          history.scrollRestoration = "manual";
           // Safety net: if the intro script never starts, show the page.
           setTimeout(function () {
             if (!window.__rbIntroStarted) {
